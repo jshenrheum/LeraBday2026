@@ -1,0 +1,181 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 540" role="img" aria-labelledby="name description">
+  <title id="name">The house on the hill</title>
+  <desc id="description">A crooked Victorian manor glows under a huge harvest moon. A little cat waits by the open gate.</desc>
+  <defs>
+    <linearGradient id="sky" x2="0.6" y2="1">
+      <stop stop-color="#272044"/><stop offset=".45" stop-color="#514879"/><stop offset="1" stop-color="#9290ad"/>
+    </linearGradient>
+    <linearGradient id="lawn" x2="1" y2=".25">
+      <stop stop-color="#386c70"/><stop offset="1" stop-color="#1e494f"/>
+    </linearGradient>
+    <linearGradient id="moon" x2=".55" y2="1">
+      <stop stop-color="#fff2ba"/><stop offset=".77" stop-color="#ffdd93"/><stop offset="1" stop-color="#edbb83"/>
+    </linearGradient>
+    <linearGradient id="glass" x2=".35" y2="1">
+      <stop stop-color="#ffd17d"/><stop offset="1" stop-color="#f39763"/>
+    </linearGradient>
+    <pattern id="dots" width="6" height="6" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#2b233d"/>
+    </pattern>
+    <pattern id="roofLines" width="18" height="9" patternUnits="userSpaceOnUse">
+      <path d="m-2 8 13-1m4 0 6-1" fill="none" stroke="#a67da0" stroke-width="1.2"/>
+    </pattern>
+    <g id="star" fill="#f9dfae"><path d="m0-6 1.5 4.6L6 0 1.5 1.2 0 6l-1.4-4.7L-6 0l4.6-1.3z"/></g>
+    <g id="pine" fill="currentColor">
+      <path d="m0 0 9 30-4-2 12 22-8-3 13 26-12-4 14 24-20-7 2 27h-9l1-27-19 8 12-23-11 3 12-26-7 4 11-24-5 4z"/>
+    </g>
+    <g id="shrub" fill="currentColor">
+      <path d="M0 0q-14-22-5-45 11 15 12 34-2-29 17-49 1 29-12 50 14-23 33-23Q34-8 13 0z"/>
+    </g>
+    <g id="smallWindow">
+      <path d="m0 0 23-3-1 42-22 3z" fill="#211d36"/>
+      <path d="m4 3 15-2-1 33-15 3z" fill="url(#glass)"/>
+      <path d="m10 0 2-1-1 37-2 1zM1 18l18-4v4L1 21z" fill="#493248"/>
+      <path d="m-3 40 27-4 1 4-29 5z" fill="#a17586"/>
+    </g>
+  </defs>
+  <!-- Clouds sit low in the sky like long strokes of opaque cel paint. -->
+  <path fill="url(#sky)" d="M0 0h720v540H0z"/>
+  <circle cx="501" cy="126" r="92" fill="#c099a8" opacity=".13"/>
+  <circle cx="501" cy="126" r="78" fill="#e5b49c" opacity=".16"/>
+  <circle cx="501" cy="126" r="69" fill="url(#moon)"/>
+  <path d="M508 60c32 9 58 37 56 70-2 32-22 55-51 63 35-3 60-36 56-72-2-28-24-55-61-61z" fill="#ffeeba"/>
+  <g fill="#d59077" opacity=".28">
+    <path d="m468 82 8-4 9 4-1 4-9 3-10-3zM535 122l6-3 8 2-3 5-10 2zM496 164l10-5 7 3-6 5-11 1z"/>
+    <ellipse cx="455" cy="117" rx="6" ry="3"/><ellipse cx="529" cy="87" rx="3" ry="2"/>
+  </g>
+  <g fill="#9886ac" opacity=".77">
+    <path d="M0 65c21-1 40-1 52-1 10-9 26-11 40-7 9-12 32-14 42-5 21-6 33-1 43 8 43-1 68 2 95 4-46 2-85 4-131 3L0 73z"/>
+    <path d="M475 175c16-2 30-3 55-4 14-9 28-11 44-5 12-9 25-8 35-3 13-2 20 0 28 5 30-2 55 0 83 3v6l-245 2z"/>
+    <path d="M10 151c18-2 33-4 62-4 13-8 36-11 48-3 23-2 45-1 55 3 19-1 44 0 61 1l-85 6z" opacity=".65"/>
+  </g>
+  <g fill="#d8bcc5" opacity=".93">
+    <path d="M329 104c19-3 44-4 57-4 9-4 18-7 28-4 8-3 17-4 27-1l38 2-50 4-13 4z"/>
+    <path d="M489 182c35-4 66-5 88-5l34 2-50 4z"/>
+  </g>
+  <g>
+    <use href="#star" transform="translate(72 30) scale(.6)"/><use href="#star" transform="translate(190 89) scale(.72)"/>
+    <use href="#star" transform="translate(375 51) scale(.8)"/><use href="#star" transform="translate(427 30) scale(.42)"/>
+    <use href="#star" transform="translate(588 68) scale(.6)"/><use href="#star" transform="translate(654 99) scale(.48)"/>
+    <use href="#star" transform="translate(49 128) scale(.45)"/><use href="#star" transform="translate(213 137) scale(.39)"/>
+    <g fill="#f9dfae"><circle cx="84" cy="100" r="1.1"/><circle cx="287" cy="41" r="1.6"/><circle cx="366" cy="21" r="1"/>
+      <circle cx="210" cy="27" r="1.2"/><circle cx="220" cy="115" r="1.3"/><circle cx="600" cy="41" r="1.2"/><circle cx="629" cy="65" r="1.4"/><circle cx="141" cy="96" r="1.2"/></g>
+  </g>
+  <g fill="#2c304c">
+    <path d="M114 102q13-6 21 1-3-10 7-10-5 4-4 13-9-5-15 1 1-5-9-5z"/>
+    <path d="M155 91q9-4 15 1-2-7 5-7-3 3-2 9-5-3-11 1 0-4-7-4z"/>
+  </g>
+  <!-- A succession of increasingly dark ridges builds depth into the silhouette. -->
+  <path d="M0 294 54 256 112 242 159 217 219 220 276 194 309 197 351 171 407 175 458 146 490 152 544 189 628 167 720 187v228H0z" fill="#6e668b"/>
+  <path d="M0 283 78 246 151 254 198 244 252 268 301 241 382 232 422 218 505 235 566 211 635 196 720 200v207H0z" fill="#575b7a"/>
+  <path d="m473 260 56-32 76-8-57 18 94-18 49-23 29-3v116H473z" fill="#879096"/>
+  <g color="#46556c"><use href="#pine" transform="translate(37 193) scale(.72 .89)"/><use href="#pine" transform="translate(64 207) scale(.58 .64)"/><use href="#pine" transform="translate(112 176) scale(.74 .92)"/><use href="#pine" transform="translate(142 181) scale(.7 .87)"/><use href="#pine" transform="translate(603 167) scale(.55 .8)"/><use href="#pine" transform="translate(630 158) scale(.64 .9)"/><use href="#pine" transform="translate(674 142) scale(.8 1)"/></g>
+  <path d="M0 314q84-60 185-34c100 23 166 2 213-2 88-8 168-44 322-36v139H0z" fill="#43676f"/>
+  <path d="M0 321q74-36 151-20l52 9-86 3q-66-4-117 13zm448-42 118-11 67-10 60 3-93 13z" fill="#84a3a0"/>
+  <path d="M0 380q116-37 241-49 88-23 177-23 126 7 302 60v172H0z" fill="url(#lawn)"/>
+  <path d="M0 389q146-50 367-64l88-1c-65 8-161 8-228 22-64 14-129 21-227 50z" fill="#81a79a"/>
+  <!-- Architecture: off-square wings, pencil-thin spires and a brightly lit door. -->
+  <g stroke-linejoin="round">
+    <!-- Far chimney and the left wing -->
+    <path d="m277 220 4-56 13-2 3 6-3 54z" fill="#39344d" stroke="#222039" stroke-width="3"/>
+    <path d="m277 163 20-3 2 7-21 3z" fill="#84647d" stroke="#30243f" stroke-width="2"/>
+    <path d="m213 253 88-16-2 91-78 15z" fill="#66485f" stroke="#28213a" stroke-width="4"/>
+    <path d="m221 267 28-9-6 78-20 4z" fill="#81596e"/>
+    <path d="m194 259 48-44 67-18-10 45-46 14-34 9z" fill="#514157" stroke="#292039" stroke-width="5"/>
+    <path d="m193 259 51-46 65-17-3 7-61 17-36 35z" fill="#967286"/>
+    <path d="m195 259 48-44 66-18-10 45-46 14-34 9z" fill="url(#roofLines)" opacity=".44"/>
+    <g transform="translate(231 279) scale(.76 .91)"><use href="#smallWindow"/></g>
+    <g transform="translate(264 270) scale(.77 .91)"><use href="#smallWindow"/></g>
+    <!-- Tower behind the central pediment -->
+    <path d="m374 168 60-10 30 13-4 147-72 8z" fill="#865e73" stroke="#29213b" stroke-width="4"/>
+    <path d="m425 167 30 6 1 143-29 4z" fill="#51415b"/>
+    <path d="m375 197 80-9-1 4-78 10z" fill="#b78388"/>
+    <path d="m376 199 79-9 1 6-79 11z" fill="#46364d"/>
+    <!-- Witch-hat roof goes crooked just above the dormer -->
+    <path d="m363 171 26-43 12-25 5-33 7-18-1 35 9 25 17 22 32 27-36 15-43 5z" fill="#3d3250" stroke="#282139" stroke-width="5"/>
+    <path d="m366 169 24-41 12-25 5-31 5-16-1 34 10 25-21 14-13 32z" fill="#65516d"/>
+    <path d="m403 102 6-26-1 30-10 18zm-4 38 15-8 15-2-7 3-25 11zm-14 18 20-6 16-1-18 5z" fill="#9b7688"/>
+    <path d="m360 170 32 7 44-6 35-13-2 8-35 14-42 6-30-8z" fill="#371f38"/>
+    <path d="m362 169 29 5 44-6 35-12-1 4-33 13-45 6-31-7z" fill="#bf9099"/>
+    <path d="m407 70 5-27 4-2-2 7-1 24z" fill="#30253d"/>
+    <path d="m408 48 4-8 6 5-4 7z" fill="#d99d86"/>
+    <path d="m385 220 1-10q2-17 13-24 12 5 13 21l1 9z" fill="#332338"/>
+    <path d="m390 214 .5-7q2-11 8-16 7 5 8 16l.5 4z" fill="url(#glass)"/>
+    <path d="m399 188 2 27-3 .5-2-26z" fill="#654255"/>
+    <path d="m431 210 1-8q1-12 7-18 9 7 11 14v10z" fill="#342c42"/>
+    <path d="m435 205v-6q1-7 5-10 5 4 6 11v3z" fill="#ffd592"/>
+    <!-- Main façade and tall, asymmetrical gable -->
+    <path d="m284 240 50-44 55 36 8 92-121 15z" fill="#8d6578" stroke="#29223a" stroke-width="4"/>
+    <path d="m343 204 47 27 5 92-52 7z" fill="#695066"/>
+    <path d="m272 247 36-42 18-35 9-23 9 33 20 26 32 25-13 6-42-28-10-15-15 21-31 31z" fill="#43364e" stroke="#292139" stroke-width="4"/>
+    <path d="m275 241 33-37 21-38 6-19 6 18-6 16-16 29-32 32z" fill="#ad8496"/>
+    <path d="m271 246 11-1 35-36 15-27 13 21 41 32 10-4-9 11-45-31-9-13-12 20-35 33z" fill="#3a273d"/>
+    <path d="m282 246 35-36 15-28 14 21 41 32-2 3-42-32-11-17-13 24-36 36z" fill="#d79c94"/>
+    <path d="m324 241 .5-13c0-7 6-17 12-19q12 8 13 25v4z" fill="#37263a"/>
+    <path d="m329 235 .5-8q1-8 7-13 6 6 8 18z" fill="url(#glass)"/>
+    <path d="m335 214 2 21 2-.5-1-21z" fill="#644255"/>
+    <!-- Porch and door -->
+    <path d="m286 275 76-12 33 9-99 18z" fill="#4c3548" stroke="#34253c" stroke-width="3"/>
+    <path d="m282 278 79-14 36 8-3 3-33-6-75 15z" fill="#d29385"/>
+    <path d="m288 286 5-1-4 44-4 2zm69-12 6-1 2 48-6 2zm29 5 4-.5 4 40-5 2z" fill="#462d43"/>
+    <path d="m295 289 63-12 26 6-14 3-14-5-59 13z" fill="#bd8c92"/>
+    <path d="m302 313-1-22 14-3v23z" fill="#ffcf8c" stroke="#493144" stroke-width="3"/>
+    <path d="m307 289 1 22m-7-11 13-3" stroke="#634054" stroke-width="2"/>
+    <path d="m321 330-1-30q2-14 13-19 10 6 12 17l2 28z" fill="#34283d"/>
+    <path d="m326 325-1-26q2-10 8-14 7 5 9 15l1 23z" fill="#ffc878"/>
+    <path d="m331 325-1-21 11-8 2 28z" fill="#795064"/>
+    <path d="m333 311 2 1 .5 3-2 .4z" fill="#ffd485"/>
+    <path d="m316 327 34-5 8 4-48 8zm-9 7 51-7 8 5-65 9z" fill="#d9a790"/>
+    <!-- Quiet patches of siding hold the wall planes together -->
+    <path d="m386 231 16-3m-15 5 9-1m41-11 10-1m-11 4 13-1m-33 32 12-2m-12 5 6-1m-62-32 11 5m-69 32 11-2m-12 5 7-1m-48 64 13-2m150-32 11-2" fill="none" stroke="#b38694" stroke-width="2"/>
+  </g>
+  <!-- A serpentine footpath carries the eye to the last bright door. -->
+  <path d="M326 336q-53 13-37 19c17 5 79 3 99 12 18 8-1 20-48 29-43 9-42 19-9 21 37 3 110-3 130 15 18 15-14 40-66 62l-106 46H151c69-46 126-64 197-83 47-12 61-20 34-22-29-1-74 1-104-4-62-11-17-38 40-49 44-9 53-13 27-15-31-3-71-2-84-12-10-7 15-15 51-19z" fill="#b1bcac"/>
+  <path d="M327 336q-50 12-38 18c17 6 82 5 100 12 28 12-4 25-56 35-18 4-29 9-30 12-5-7 10-12 34-18 46-10 60-18 47-24-17-7-82-7-102-13-19-7 4-15 38-22zm126 93c29 9 32 28 2 45-41 24-82 53-102 66h-85c34-19 103-47 149-71 31-17 52-29 36-40z" fill="#749393"/>
+  <path d="m320 338 31-5 16 3-50 10-25 3z" fill="#f3cf9a"/>
+  <g fill="#203d4e">
+    <path d="M170 346q2-17 13-16-8-16 5-22 15-4 19 17 7-11 16-9 8 3 9 11 9-4 20 2l-82 20z"/>
+    <path d="M373 330c8-12 18-13 23-7 3-16 10-20 18-13 5-16 21-16 26 1 8-9 18-4 21 5l23 6z"/>
+  </g>
+  <g color="#234954"><use href="#pine" transform="translate(174 213) scale(.9 1.17)"/><use href="#pine" transform="translate(193 246) scale(.61 .78)"/><use href="#pine" transform="translate(499 208) scale(.87 1.15)"/><use href="#pine" transform="translate(520 230) scale(.64 1.00)"/></g>
+  <g fill="#689790">
+    <path d="m140 366 47-9 22 1-43 6zm-86 20 45-11 24-2-33 10zm440-48 42-2 26 3-45 1zm37 18 49-3 29 5-42-1zm-64 14 37-3 26 3-25 1z"/>
+  </g>
+  <g fill="#73a496"><path d="m199 375 5-8 1 8 7-5-3 5zm276 18 4-8 2 7 7-3-4 5zm69-39 3-8 3 8 6-4-4 6z"/></g>
+  <!-- Trees frame the scene; pale edge-light separates the trunks from the sky. -->
+  <path d="M0 304q40-11 72-45l13-28 21-12 16-26 2 8-9 22-22 17-6 25-24 32 40-24 13 2-25 17-39 30-18 31L0 373z" fill="#283548"/>
+  <path d="M0 0h34l8 48-13 31 19 43 29 14 17-6 19-20v11L97 143l-21 8-24-9 21 26-1 13-14-15 7 45-11 38 17 80 22 42-37 21-56-8z" fill="#202b40"/>
+  <path d="m29 76 15 52 24 16 23-7 15-15-10 17-21 11-24-11 13 28 3 26-10-24-16-25zm9 192 7-41-9-64 18 61-9 36 13 57z" fill="#3b5360"/>
+  <path d="M0 0h225l-19 15-30-4-15 15-36-4-14 18-26-3-19 19-22-2L0 81z" fill="#263b4a"/>
+  <path d="M0 0h144l-17 11-20 2-15 17-22-2-18 15-15-3L0 63z" fill="#315453"/>
+  <path d="m37 49 31-18 22 5 19-12-14 17-27-3zm83-42 21-4-7 5z" fill="#518078"/>
+  <path d="M720 0h-24q-4 44 9 70l-14 47-25 29-23 8-27-3-12 5 35 4 24-4-18 17-28 11 3 4 33-11 26-21-15 44 7 24-14 56 10 76 34 56 19-38z" fill="#223443"/>
+  <path d="m693 128-15 28-9 39 7 27 9-26-3-16zm-20 120 4 52 15 32-9-30z" fill="#47696b"/>
+  <path d="M720 0H536l32 14 34-1 22 15 23-2 23 22 20-3 30 25z" fill="#2d454d"/>
+  <path d="M720 0h-98l18 17 21-2 20 16 14-2 25 16z" fill="#386459"/>
+  <path d="M0 389q48-30 102-37 28-4 42 4-38-3-74 24 52-19 89-17-33 12-57 31-53 22-102 27zm720-46q-36-16-54-14-61 0-101 21l37-5-49 21 48-7-64 21q86-8 183 8z" fill="#254952"/>
+  <g color="#315d5b"><use href="#shrub" transform="translate(48 379) scale(1.3 1)"/><use href="#shrub" transform="translate(143 363) scale(-.75 .59)"/><use href="#shrub" transform="translate(624 345) scale(-1 .64)"/></g>
+  <!-- A crooked garden fence and the cat establish the foreground scale. -->
+  <path d="m0 390 159-26 6 5L0 403zm0 33 164-43 3 5L0 437z" fill="#202a38"/>
+  <path d="m18 434 1-45-5-8 7-16 8 15-5 10 1 43zm29-8-2-43-5-9 6-15 8 12-4 11 3 42zm27-8-3-41-5-9 5-14 8 12-3 11 4 40zm26-7-3-39-5-8 5-13 7 11-3 11 4 37zm23-5-2-35-5-8 4-12 7 10-3 11 4 32z" fill="#232938"/>
+  <path d="m139 394-4-38-5-4-1-8 18-6 8 3 2 9-7 4 5 35z" fill="#302e41"/>
+  <path d="m129 344 18-6 8 3-18 7z" fill="#ab8894"/>
+  <path d="M0 435q30-19 61-17 24-15 55-13 36-17 82-15l-39 10 43-2c-72 20-103 45-151 83L0 496z" fill="#203942"/>
+  <path d="M0 468q55-37 115-41-52 14-68 33 42-13 65-6-56 17-96 47L0 512z" fill="#2c5754"/>
+  <path d="M720 381q-78-23-173 7l37 1-58 16 30 2-83 23c44-4 76-6 89 4-32 2-53 13-69 26l29-3c-38 13-87 42-126 83h324z" fill="#203940"/>
+  <path d="M720 446q-70-12-137 6 52-2 67 3-77 8-121 28 60-8 101-3-95 23-140 60h230z" fill="#2b4b48"/>
+  <g color="#47746a"><use href="#shrub" transform="translate(709 423) scale(-1.11 1.04)"/><use href="#shrub" transform="translate(16 487) scale(1.05 1.2)"/><use href="#shrub" transform="translate(570 451) scale(.58 .38)"/></g>
+  <g fill="#b5b498"><path d="m124 411 5-8v7l8-5-5 7zm440 20 7-6-2 6 9-3-5 5z"/></g>
+  <!-- Chester faces the path with his tail curled into a question mark. -->
+  <path d="M601 428q8-17 9-37l-4-6q-7-5-8-16l-3-23 15 10q7-3 13-2l14-13-1 25q2 8-5 16-2 9 3 17 7 12 4 23 12 0 15-13 2-10-5-14-6-5-4-10 3-8 14-3 16 9 11 31-5 24-36 24l-34-1q-8 0-10-3-2-4 12-5z" fill="#171f2c" stroke="#172732" stroke-width="2"/>
+  <path d="m597 349 11 9-6 2zm29 7 9-11-1 14z" fill="#886875"/>
+  <path d="M598 366q4-3 11 0-1 7-8 4zm17-2q6-5 13-5-2 8-10 9z" fill="#ffdc83"/>
+  <path d="m604 365 2-.5-.4 4-1 1zm17-3 2-.5-1 4.3-1.2.8z" fill="#3d3839"/>
+  <path d="m605 374 4-.6-1.8 2z" fill="#d78f87"/>
+  <path d="m610 383 18-4-4 7-12 3z" fill="#567e78"/>
+  <path d="m610 391 3-3 3 3-2 4z" fill="#ffc880"/>
+  <path d="M658 384q12 6 9 24-1 8-5 11 8-17-4-31zm-27 15q6 12 3 23l-8 1q8-11 5-24z" fill="#334750"/>
+  <path d="m602 373-16-3m18 6-15 2m27-6 18-7m-17 10 17-3" stroke="#596069" stroke-width="1.2" fill="none"/>
+  <path d="M0 515q31-24 56-26l-23 17 33-7-42 27 37-8-19 22H0zm720-7q-54-25-89-22l32 15-32-5 37 21-39-4 30 27h61z" fill="#1a3139"/>
+  <path d="M0 0h720v540H0z" fill="url(#dots)" opacity=".063"/>
+</svg>

@@ -1,0 +1,242 @@
+/* A face-down witness note looks like a filed piece of physical evidence. */
+.wall {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 254px), 1fr));
+  align-items: start;
+  gap: 24px;
+  columns: auto;
+}
+
+.wall .clue { margin: 0; }
+.evidence-card.clue, .wall .evidence-card.clue {
+  position: relative;
+  display: block;
+  min-width: 0;
+  padding: 0;
+  border: 2px solid #28213d;
+  border-radius: 8px 8px 14px 7px;
+  color: #2a2338;
+  background: #fcf1d5;
+  box-shadow: 2px 3px 0 #c8af81, 4px 5px 0 #30263e, 6px 9px 0 #17142155;
+  transform: none;
+  color-scheme: light;
+}
+
+.clue-front, .clue-reverse {
+  position: relative;
+  width: 100%;
+  border: 0;
+  border-radius: inherit;
+  padding: 20px;
+  color: inherit;
+}
+
+.clue-front {
+  display: grid;
+  grid-template: auto 1fr auto / 1fr auto;
+  align-content: space-between;
+  align-items: end;
+  min-height: 190px;
+  gap: 10px;
+  background: radial-gradient(ellipse at top right, #fffaf0 0%, transparent 68%), #f6e8c8;
+  text-align: left;
+}
+
+.clue-front::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px solid #cbb995;
+  border-radius: 3px;
+  pointer-events: none;
+}
+
+.clue-meta, .signature-caption {
+  font-family: var(--body);
+  font-size: .73rem;
+  font-weight: 700;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  color: #635243;
+}
+
+.clue-front .clue-meta { grid-column: 1; grid-row: 1; }
+.evidence-title {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  font-family: var(--display);
+  font-size: clamp(24px, 3vw, 32px);
+  line-height: 1.07;
+  max-width: 14ch;
+}
+
+.flip-hint {
+  grid-row: 3;
+  grid-column: 1 / -1;
+  border-top: 1px dashed #bcab8a;
+  padding-top: 8px;
+  font: 700 .85rem/1.25 var(--body);
+  color: #345b56;
+}
+
+.evidence-stamp {
+  --stamp-ink: #27564e;
+  position: relative;
+  grid-column: 2; grid-row: 1;
+  display: grid; place-items: center;
+  width: 52px; height: 43px;
+  color: var(--stamp-ink);
+  background: #b8ccad;
+  border: 1px solid var(--stamp-ink);
+  outline: 1px dashed var(--stamp-ink);
+  outline-offset: 2px;
+  transform: rotate(6deg);
+}
+.stamp-mark { position: relative; display: block; }
+.stamp-paw .stamp-mark {
+  width: 17px; height: 13px;
+  border-radius: 50% 50% 35% 35%;
+  background: currentColor;
+  transform: translate(0, 3px) rotate(-12deg);
+}
+.stamp-paw .stamp-mark::before {
+  position: absolute; content: "";
+  width: 5px; height: 7px;
+  top: -6px; left: -3px; border-radius: 50%;
+  background: currentColor;
+  box-shadow: 6px -4px, 13px -4px, 19px 0;
+}
+.stamp-key { --stamp-ink: #81491e; background: #ecd09a; transform: rotate(-5deg); }
+.stamp-key .stamp-mark { width: 25px; height: 4px; background: currentColor; transform: rotate(-30deg); }
+.stamp-key .stamp-mark::before {
+  content: ""; position: absolute; left: -4px; top: -4px;
+  width: 8px; height: 8px; border: 3px solid currentColor; border-radius: 50%;
+  background: #ecd09a;
+}
+.stamp-key .stamp-mark::after {
+  content: ""; position: absolute; height: 7px; width: 3px; right: 0; top: 2px;
+  background: currentColor; box-shadow: -5px 0;
+}
+.stamp-moon { --stamp-ink: #504365; background: #d5c5d5; }
+.stamp-moon .stamp-mark {
+  width: 21px; height: 21px; border-radius: 50%;
+  box-shadow: -6px 4px 0 currentColor;
+  transform: translate(3px,-3px) rotate(-18deg);
+}
+.stamp-letter { --stamp-ink: #734635; background: #e6bfa7; transform: rotate(-4deg); }
+.stamp-letter .stamp-mark {
+  overflow: hidden; width: 25px; height: 17px; border: 2px solid currentColor; border-radius: 2px;
+}
+.stamp-letter .stamp-mark::before {
+  content: ""; position: absolute; width: 21px; height: 21px; left: 0; bottom: 6px;
+  border: 2px solid currentColor; transform: rotate(45deg); border-radius: 2px;
+}
+
+.clue-reverse { background: #fff6df; min-height: 190px; }
+.clue-tools, .zoom-tools {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+}
+.fold-clue, .close-zoom, .inspect-clue {
+  min-height: 44px;
+  font: 700 .85rem/1.2 var(--body);
+  color: #234e47;
+}
+.fold-clue {
+  border: 0; background: transparent; font-size: 1.5rem; min-width: 44px;
+  margin: -10px -8px -8px 0;
+}
+.clue-note, .zoom-message, .zoom-signer {
+  overflow-wrap: anywhere; white-space: pre-wrap;
+}
+.clue-note, .zoom-message {
+  font: 1.45rem/1.35 var(--hand);
+  margin: 12px 0 14px;
+}
+.clue-note:focus { outline: none; }
+.inspect-clue {
+  display: inline-flex; align-items: center; gap: 12px;
+  padding: 6px 12px; border: 1px solid #869b82; border-radius: 6px;
+  background: #e6edda;
+}
+.lens-icon {
+  display: block; position: relative;
+  width: 16px; height: 16px; margin-right: 2px;
+  border: 2px solid currentColor; border-radius: 50%;
+  background: linear-gradient(120deg, #fff9 15% 38%, transparent 40% 48%, #fff7 50% 58%, transparent 60%), #abcfbe;
+}
+.lens-icon::after {
+  content: ""; position: absolute; width: 3px; height: 8px;
+  bottom: -6px; right: -3px; background: currentColor;
+  transform: rotate(-40deg); border-radius: 2px;
+}
+
+.sealed-clue.clue {
+  padding: 24px;
+  border: 2px dashed #ab9d83;
+  color: #62574c;
+  background: #f3e9cf;
+  font: 1.15rem/1.35 var(--hand);
+}
+.evidence-card button:focus-visible, .clue-zoom button:focus-visible {
+  outline: 3px solid #27665e; outline-offset: -4px;
+}
+@media (hover: hover) {
+  .clue-front:hover .flip-hint, .inspect-clue:hover { color: #132e2b; }
+  .clue-front:hover .evidence-stamp { scale: 1.05; }
+}
+body:has(dialog.clue-zoom[open]) { overflow: hidden; }
+dialog.clue-zoom {
+  width: min(490px, calc(100% - 32px));
+  max-height: min(82vh, 82dvh);
+  margin: auto; padding: clamp(20px, 5vw, 36px);
+  overscroll-behavior: contain;
+  color: #302938;
+  color-scheme: light;
+  background: #fff4d8;
+  border: 3px solid #32283f; border-radius: 12px;
+  box-shadow: 4px 5px 0 #bda67c, 8px 9px 0 #241d2f;
+}
+.clue-zoom[open] { animation: inspect-paper .28s cubic-bezier(.2,.75,.2,1) both; }
+.clue-zoom::backdrop { background: #130e20bd; }
+.close-zoom {
+  border-radius: 18px; padding: 4px 15px;
+  border: 1px solid #b5b39c; background: #f3ebd1;
+}
+.signature-caption { margin-top: 20px; }
+.zoom-signer {
+  margin: 4px 0 16px; color: #23564d;
+  font: normal clamp(2.1rem, 10vw, 3.45rem)/1.08 var(--hand);
+}
+.zoom-message {
+  border-top: 1px dashed #bca98e;
+  margin-bottom: 0; padding-top: 16px; font-size: 1.7rem;
+}
+@keyframes inspect-paper {
+  from { opacity: .45; transform: scale(.82) translateY(8px); }
+  to { opacity: 1; transform: scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .clue-zoom[open] { animation: none; }
+}
+
+/* Deliberately invented ink marks. The signer is typeset only inside the lens. */
+.signature-mark {
+  position: relative;
+  width: 37px; height: 14px; flex: 0 0 auto;
+  border-bottom: 1px solid #8c9683;
+  transform: rotate(-5deg);
+}
+.signature-mark::before, .signature-mark::after {
+  content: ""; position: absolute; top: 4px; left: 4px;
+  width: 9px; height: 7px;
+  border: 1px solid #697563; border-radius: 70% 35%;
+  transform: skewX(-34deg) rotate(-22deg);
+}
+.signature-mark::after {
+  top: 7px; left: 15px; width: 17px; height: 3px;
+  border-radius: 50%; transform: rotate(-8deg);
+}
+.evidence-card.is-inspected .clue-meta::after {
+  content: " ✓"; color: #2a6354;
+}

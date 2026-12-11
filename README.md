@@ -1,8 +1,10 @@
 # Lera's birthday card
 
 A group birthday e-card for Lera from her CPS family, styled as an original retro cartoon
-mystery: **The Case of the Birthday Girl**. Every signer leaves a clue. Lera opens the case
-file, reads the clues, and solves the case.
+mystery called **The Mystery of the Missing CP Solver**. Each signer leaves an anonymous
+clue. Lera flips a card to read the note and taps its magnifying glass to inspect the
+signature. Solving the case takes her to the birthday party, where she discovers
+she was the missing guest. The optional gift appears there.
 
 ## The three links
 
@@ -17,7 +19,7 @@ the rest as sealed.
 
 ## How it is built
 
-- `public/` is the whole site: `index.html`, `styles.css`, `app.js`. No build step.
+- `public/` contains the site’s HTML, styles, artwork, and JavaScript. No build step.
 - `functions/api/` is the API (Cloudflare Pages Functions). `lib/core.js` holds shared helpers.
 - Data lives in a Cloudflare D1 database. The tables are created on first use.
 - `public/config.js`: set `window.CARD_DEMO = true` for a preview with example clues that saves nothing.

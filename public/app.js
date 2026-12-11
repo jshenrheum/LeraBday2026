@@ -9,8 +9,8 @@
   const COLORS = ["#f2c14e", "#e2553f", "#fff4d6", "#9be3d0", "#c9a7ff"];
 
   const store = {
-    get(k) { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } },
-    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* private mode */ } },
+    get(k) { if (DEMO) return null; try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } },
+    set(k, v) { if (DEMO) return; try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* private mode */ } },
   };
 
   const S = {
@@ -46,8 +46,9 @@
     const note = id && demo.notes.find((n) => n.id === id);
     if (method === "GET") {
       const admin = !!(headers && headers["x-admin-key"]);
-      const notes = demo.notes.filter((n) => admin || !n.hidden);
-      return { released: demo.released, signingOpen: demo.signingOpen, giftUrl: demo.giftUrl, admin, notes, count: demo.notes.filter((n) => !n.hidden).length };
+      const visible = demo.notes.filter((n) => !n.hidden);
+      const notes = admin ? demo.notes : demo.released ? visible : [];
+      return { released: demo.released, signingOpen: demo.signingOpen, giftUrl: admin || demo.released ? demo.giftUrl : "", admin, notes, count: visible.length };
     }
     if (path === "/api/settings") { Object.assign(demo, body); return { ok: true }; }
     if (method === "POST") { const n = { id: "d" + Date.now(), name: body.name, text: body.text }; demo.notes.push(n); return { id: n.id, token: "demo" }; }
@@ -76,47 +77,170 @@
 
   /* ---------- Clue cards ---------- */
 
-  function clueEl(n, number, opts) {
-    opts = opts || {};
-    const a = el("article", "clue" + (opts.cls ? " " + opts.cls : ""));
-    a.append(el("span", "no", "Clue no. " + number));
-    if (opts.tag) a.append(el("span", "tag", opts.tag));
-    a.append(el("p", "text", n.text));
-    if (n.name) a.append(el("span", "by", "left at the scene by " + n.name));
-    return a;
+  const evidence = [
+    { art: "paw", place: "A trail of paw prints" },
+    { art: "key", place: "A brass key" },
+    { art: "moon", place: "A moonlit window" },
+    { art: "letter", place: "An unmarked envelope" },
+  ];
+  const signatures = new Set();
+
+  function button(className, label) {
+    const control = el("button", className, label);
+    control.type = "button";
+    return control;
+  }
+
+  function updateCredits() {
+    $("credits").textContent = Array.from(signatures).join("  ·  ");
+    $("credits").parentElement.hidden = signatures.size === 0;
+  }
+
+  function inspectSignature(note, clueLabel, opener) {
+    const dialog = el("dialog", "clue-zoom");
+    dialog.setAttribute("aria-labelledby", "zoom-signer");
+    dialog.setAttribute("aria-describedby", "zoom-message");
+    const top = el("div", "zoom-tools");
+    const close = button("close-zoom", "Close");
+    close.autofocus = true;
+    close.addEventListener("click", () => dialog.close());
+    top.append(el("span", "clue-meta", clueLabel), close);
+
+    const heading = el("h2", "zoom-signer", note.name || "Your name");
+    heading.id = "zoom-signer";
+    const message = el("p", "zoom-message", note.text);
+    message.id = "zoom-message";
+    dialog.append(top, el("p", "signature-caption", "Clue left by"), heading, message);
+    document.body.append(dialog);
+    dialog.addEventListener("close", () => {
+      dialog.remove();
+      if (opener.isConnected) opener.focus({ preventScroll: true });
+    }, { once: true });
+    dialog.addEventListener("click", (event) => {
+      if (event.target !== dialog) return;
+      const bounds = dialog.getBoundingClientRect();
+      if (event.clientX < bounds.left || event.clientX > bounds.right ||
+          event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
+    });
+    dialog.showModal();
+    if (note.name && $("wall").contains(opener)) {
+      signatures.add(note.name);
+      updateCredits();
+    }
+  }
+
+  function clueEl(note, number, flipped = false) {
+    const index = typeof number === "number" ? (number - 1) % evidence.length : 0;
+    const { art, place } = evidence[index];
+    const label = "Clue " + String(number).padStart(2, "0");
+    const card = el("article", "clue evidence-card");
+    const front = button("clue-front");
+    front.hidden = flipped;
+    front.setAttribute("aria-label", "Flip " + label.toLowerCase() + " — " + place);
+    const stamp = el("span", "evidence-stamp stamp-" + art);
+    stamp.setAttribute("aria-hidden", "true");
+    stamp.append(el("i", "stamp-mark"));
+    const title = el("span", "evidence-title", place);
+    const hint = el("span", "flip-hint", "Flip clue ↻");
+    front.append(el("span", "clue-meta", label), stamp, title, hint);
+
+    const back = el("div", "clue-reverse");
+    back.hidden = !flipped;
+    const heading = el("div", "clue-tools");
+    const fold = button("fold-clue", "↻");
+    fold.setAttribute("aria-label", "Turn " + label.toLowerCase() + " face down");
+    heading.append(el("span", "clue-meta", label), fold);
+    const message = el("p", "clue-note", note.text);
+    message.tabIndex = -1;
+    const inspect = button("inspect-clue");
+    inspect.setAttribute("aria-haspopup", "dialog");
+    const lens = el("i", "lens-icon");
+    lens.setAttribute("aria-hidden", "true");
+    const scribble = el("i", "signature-mark");
+    scribble.setAttribute("aria-hidden", "true");
+    const inspectLabel = el("span", "", "Inspect signature");
+    inspect.append(scribble, lens, inspectLabel);
+    inspect.addEventListener("click", () => {
+      inspectSignature(note, label, inspect);
+      card.classList.add("is-inspected");
+      hint.textContent = "Signature found · Flip again ↻";
+      inspectLabel.textContent = "View signature again";
+    });
+    back.append(heading, message, inspect);
+    card.append(front, back);
+
+    let turning = false;
+    async function flip(open) {
+      if (turning) return;
+      turning = true;
+      const animate = !reduce && typeof card.animate === "function";
+      const outgoing = open ? front : back;
+      const incoming = open ? back : front;
+      const edge = "perspective(800px) rotateY(" + (open ? "88deg)" : "-88deg)");
+      const farEdge = "perspective(800px) rotateY(" + (open ? "-88deg)" : "88deg)");
+      if (animate) {
+        await card.animate([{ transform: "none" }, { transform: edge }], {
+          duration: 130, easing: "ease-in"
+        }).finished;
+      }
+      outgoing.hidden = true;
+      incoming.hidden = false;
+      (open ? message : front).focus({ preventScroll: true });
+      if (animate) {
+        await card.animate([{ transform: farEdge }, { transform: "none" }], {
+          duration: 180, easing: "ease-out"
+        }).finished;
+      }
+      turning = false;
+    }
+
+    front.addEventListener("click", () => flip(true));
+    fold.addEventListener("click", () => flip(false));
+    return card;
+  }
+
+  function sealedClue(text) {
+    return el("p", "clue sealed-clue", text);
   }
 
   function draft() { return { name: $("signer-name").value.trim(), text: $("signer-note").value.trim() }; }
 
   /* ---------- Lera's view ---------- */
 
-  function renderCard() {
-    const wall = $("wall"); wall.textContent = "";
-    const info = S.info || { notes: [], count: 0 };
-    const names = [];
-    let shown = 0;
-
-    if (info.released) {
-      info.notes.forEach((n) => { wall.append(clueEl(n, ++shown, { tag: n.sample ? "Example" : "" })); names.push(n.name); });
-      $("wall-count").textContent = shown ? shown + (shown === 1 ? " clue" : " clues") + " from your CPS family" : "The clues are still coming in.";
-    } else {
-      // A signer's preview before release: their own clue, the rest stay sealed.
-      const own = S.mine || (draft().text ? draft() : null);
-      if (own) { wall.append(clueEl(own, ++shown, { tag: "Your clue" })); names.push(own.name); }
-      const sealed = Math.max(0, info.count - (S.mine ? 1 : 0));
-      for (let i = 0; i < Math.min(sealed, 3); i++) wall.append(clueEl({ text: "Sealed until the big day." }, ++shown, { cls: "sealed" }));
-      if (sealed > 3) wall.append(clueEl({ text: "And " + (sealed - 3) + " more sealed clues." }, "…", { cls: "sealed" }));
-      const total = sealed + (own ? 1 : 0);
-      $("wall-count").textContent = total + (total === 1 ? " clue" : " clues") + " collected so far";
-      if (sealed) names.push("and everyone else, on the big day");
-    }
-
-    $("credits").textContent = names.join("  ·  ");
+  function updateVerdict() {
     $("solve").hidden = S.solved;
     $("verdict").hidden = !S.solved;
-    const gift = info.giftUrl && /^https:\/\//.test(info.giftUrl);
+    const gift = S.solved && S.info && S.info.released && /^https:\/\//.test(S.info.giftUrl);
     $("gift").hidden = !gift;
-    if (gift) $("gift-link").href = info.giftUrl;
+    if (gift) $("gift-link").href = S.info.giftUrl;
+    else $("gift-link").removeAttribute("href");
+    updateCredits();
+  }
+
+  function renderCard() {
+    const wall = $("wall");
+    wall.replaceChildren();
+    const info = S.info;
+    const current = draft();
+    const previewNote = S.preview && (current.text ? current : S.mine);
+    let notes = info.released ? info.notes : [];
+    if (previewNote) {
+      const mine = notes.findIndex((note) => note.id === S.mine?.id);
+      notes = notes.slice();
+      if (mine >= 0) notes[mine] = previewNote;
+      else notes.push(previewNote);
+    }
+    notes.forEach((note, index) => wall.append(clueEl(note, index + 1)));
+
+    let sealed = 0;
+    if (!info.released) {
+      sealed = Math.max(0, info.count - (S.mine ? 1 : 0));
+      for (let i = 0; i < Math.min(sealed, 3); i++) wall.append(sealedClue("Sealed until the case opens."));
+      if (sealed > 3) wall.append(sealedClue("And " + (sealed - 3) + " more sealed clues."));
+    }
+    const count = notes.length + sealed;
+    $("wall-count").textContent = count ? count + (count === 1 ? " witness note" : " witness notes") : "The witnesses haven’t left any notes yet.";
+    updateVerdict();
   }
 
   function updateStage() {
@@ -124,9 +248,9 @@
     if (S.error) { btn.disabled = true; btn.textContent = "Case file unavailable"; hint.textContent = S.error; }
     else if (!S.info) { btn.disabled = true; btn.textContent = "Loading the case"; hint.textContent = ""; }
     else if (S.info.released || S.preview) {
-      btn.disabled = false; btn.textContent = "Open the case file";
+      btn.disabled = false; btn.textContent = "Start investigating";
       hint.textContent = S.preview && !S.info.released ? "This is a preview. Lera's link stays locked until the big day." : "";
-    } else { btn.disabled = true; btn.textContent = "The case opens soon"; hint.textContent = "Come back on the big day."; }
+    } else { btn.disabled = true; btn.textContent = "The case opens soon"; hint.textContent = "Check back when the case opens."; }
   }
 
   function confetti() {
@@ -146,11 +270,18 @@
     if (S.opened || stage.classList.contains("opening")) return;
     stage.classList.add("opening");
     setTimeout(() => stage.classList.add("gone"), reduce ? 0 : 1650);
-    setTimeout(() => { S.opened = true; stage.classList.remove("opening", "gone"); render(); window.scrollTo(0, 0); confetti(); }, reduce ? 50 : 2100);
+    setTimeout(() => {
+      S.opened = true;
+      stage.classList.remove("opening", "gone");
+      render();
+      window.scrollTo({ top: 0, behavior: "instant" });
+      $("clue-title").focus({ preventScroll: true });
+    }, reduce ? 0 : 2100);
   });
 
   $("solve").addEventListener("click", () => {
-    S.solved = true; renderCard(); confetti();
+    S.solved = true; updateVerdict(); confetti();
+    $("verdict").focus({ preventScroll: true });
     $("verdict").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
   });
 
@@ -158,9 +289,8 @@
 
   function renderPreview() {
     const d = draft(), box = $("my-preview");
-    const node = d.text
-      ? clueEl(d, "?", { tag: "Your clue" })
-      : clueEl({ text: "Your clue appears here as you type." }, "?", { cls: "empty" });
+    const flipped = !!box.querySelector(".clue-reverse:not([hidden])");
+    const node = d.text ? clueEl(d, 1, flipped) : sealedClue("Your clue will appear here as you write.");
     box.replaceChildren(node);
   }
 
@@ -201,7 +331,7 @@
       .then(() => { btn.disabled = false; renderSign(); });
   });
 
-  $("watch").addEventListener("click", () => { S.preview = true; S.opened = false; S.solved = false; location.hash = ""; window.scrollTo(0, 0); });
+  $("watch").addEventListener("click", () => { signatures.clear(); S.preview = true; S.opened = false; S.solved = false; location.hash = ""; window.scrollTo(0, 0); });
   $("back").addEventListener("click", () => { location.hash = "sign"; window.scrollTo(0, 0); });
 
   /* ---------- Organizer ---------- */
@@ -232,7 +362,8 @@
   function loadAdmin(message) {
     return api("GET", "/api/notes", null, adminHeaders()).then((info) => {
       if (!info.admin) { $("admin-body").hidden = true; setStatus("admin-status", "That key did not work.", true); return; }
-      S.info = info;
+      // The card and signer preview use only the public portion of the organizer response.
+      S.info = { ...info, notes: info.released ? info.notes.filter((note) => !note.hidden) : [], giftUrl: info.released ? info.giftUrl : "" };
       $("admin-body").hidden = false;
       $("set-released").checked = info.released;
       $("set-signing").checked = info.signingOpen;
@@ -254,6 +385,12 @@
 
   function render() {
     const view = location.hash === "#sign" ? "sign" : location.hash === "#admin" ? "admin" : "card";
+    if (view !== "card" || !(S.preview || S.info?.released)) {
+      S.preview = false;
+      S.opened = false;
+      S.solved = false;
+      signatures.clear();
+    }
     $("sign").hidden = view !== "sign";
     $("admin").hidden = view !== "admin";
     $("stage").hidden = view !== "card" || S.opened;

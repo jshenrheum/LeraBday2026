@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 540" role="img" aria-labelledby="title desc">
+  <title id="title">A candlelit surprise party at the manor</title>
+  <desc id="desc">Pennants and lanterns hang over a frosted birthday cake. Chester, wearing an askew paper hat, keeps watch beside the candles.</desc>
+  <defs>
+    <linearGradient id="wall" x2=".18" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#f3aa63"/><stop offset=".53" stop-color="#e69159"/><stop offset="1" stop-color="#ad5c59"/></linearGradient>
+    <linearGradient id="glass" x2=".12" y2="1"><stop stop-color="#342848"/><stop offset=".6" stop-color="#615080"/><stop offset="1" stop-color="#ac7192"/></linearGradient>
+    <linearGradient id="cloth" x2=".4" y2="1"><stop stop-color="#f4a876"/><stop offset="1" stop-color="#b84e59"/></linearGradient>
+    <radialGradient id="halo"><stop stop-color="#fff7af" stop-opacity=".8"/><stop offset="1" stop-color="#f9bc69" stop-opacity="0"/></radialGradient>
+    <pattern id="paper" width="51" height="70" patternUnits="userSpaceOnUse" patternTransform="rotate(-4)"><path d="M25 5q-2 11-10 14 8 0 10 10 2-10 10-12-7-2-10-12Zm1 32q4 5 0 10-4-5 0-10Z" fill="#954655" opacity=".16"/></pattern>
+    <path id="arch" d="M228 320l8-153q8-86 119-117 110 39 117 122l7 148Z"/>
+    <clipPath id="panes"><use href="#arch"/></clipPath>
+    <g id="spark"><path d="M0-8 2-2 7 0 2 2 0 8-2 2-7 0-2-2Z" fill="#fff0af"/></g>
+    <g id="bulb"><path d="M-3-5h6v8h-6z" fill="#53364a"/><ellipse cy="8" rx="4" ry="6" fill="#fff2a7"/><ellipse cy="7" rx="1.3" ry="3.5" fill="#fff9db"/></g>
+    <g id="candle"><ellipse cy="-11" rx="21" ry="25" fill="url(#halo)"/><path d="M-5 0h10v30H-5z" fill="#ffdfa0" stroke="#7b444a" stroke-width="1.6"/><path d="m-4 5 8 6v4l-8-6Zm0 12 8 6v4l-8-6Z" fill="#ed8076"/><path d="M0 0v-5" stroke="#543549" stroke-width="2"/><path d="M0-3q-10-5-1-15l3-7q8 14 3 19Z" fill="#ffc14f"/><path d="M1-4q-4-4 0-11 6 7 0 11Z" fill="#fff6b0"/></g>
+  </defs>
+  <!-- Hand-painted wallpaper, paneling, and warm floorboards -->
+  <path d="M0 0h720v540H0z" fill="url(#wall)"/>
+  <path d="M0 0h720v385H0z" fill="url(#paper)"/>
+  <path d="M0 0h148L51 391H0ZM720 0h-102l42 395h60Z" fill="#673955" opacity=".18"/>
+  <path d="m0 313 216 15 288-2 216-17v90H0z" fill="#865052"/>
+  <g fill="none" stroke="#ae6960" stroke-width="4"><path d="m15 329 57 4-4 40-55-3Zm75 5 65 5-4 39-64-4Zm84 6 43 3v37l-49-2Zm352 2 58-4 6 38-62 4Zm76-5 69-6 8 40-73 5Zm86-7 47-4v41l-40 4Z"/></g>
+  <path d="m0 310 215 16h291l214-20v7l-215 21H215L0 318Z" fill="#f8ba78"/>
+  <path d="m0 383 232 12 283-1 205-18v164H0Z" fill="#784657"/>
+  <g fill="#623c51"><path d="m213 394-89 146H92Zm302-3 107 149h28Zm-477-9L0 409v-19Zm641 1 41 18v12Z"/><path d="m0 438 720-6v3L0 443Zm0 55 720-8v3L0 501Z"/></g>
+  <!-- Pointed arch and the evening outside -->
+  <path d="m208 320 8-158q5-99 139-138 126 39 133 144l10 151z" fill="#c17660"/>
+  <path d="m216 321 8-157q8-92 131-127 118 36 126 130l10 153z" fill="#eeb978"/>
+  <use href="#arch" fill="url(#glass)"/>
+  <g clip-path="url(#panes)">
+    <circle cx="401" cy="116" r="29" fill="#fce9b2"/>
+    <path d="M401 87q-25 14-17 36 5 15 23 21-29 6-36-22-4-24 30-35Z" fill="#e4cda3"/>
+    <path d="m219 243 12-23 11 8 15-32 8 19 12-21 19 29 16-11 17 20 24-29 13 21 12-7 32 15 14-22 14 11 13-22 17 11 12-15 17 29v110H217Z" fill="#5e4e6a"/>
+    <path d="m216 260 28-21 19 9 21-9 37 27 17-7 25 15 37-25 24 2 22-16 19-1 26-18v106H216z" fill="#384759"/>
+    <g fill="#f9ddaa"><circle cx="297" cy="146" r="1.8"/><circle cx="326" cy="89" r="1.2"/><circle cx="389" cy="170" r="1.3"/><circle cx="285" cy="184" r="1.1"/><circle cx="426" cy="153" r="1.6"/></g>
+    <use href="#spark" transform="translate(314 119) scale(.53)"/><use href="#spark" transform="translate(379 86) scale(.32)"/>
+    <path d="M356 48v273m-135-111h265M355 133l-62-57m63 57 57-56" fill="none" stroke="#73515a" stroke-width="8"/>
+    <path d="M360 49v273m-140-108h270" fill="none" stroke="#edb77b" stroke-width="2.5"/>
+  </g>
+  <path d="m214 317 283-1 6 8-294 2Z" fill="#d58b65"/>
+  <!-- Curtains and tassels flank the window. -->
+  <path d="M173 0h187q-25 52-93 69l-28 128 11 139-45 7-19-5-21 5q30-78 35-146 3-66-27-197Z" fill="#8d405a"/>
+  <path d="M173 0h127q-16 41-48 52-2 47-25 143l-11 3q11-77 7-118-8 64-16 115l-10 1q5-90-24-196Z" fill="#b95763"/>
+  <path d="M197 191q13 6 37 0l-1 8q-22 9-36 1Z" fill="#f1b867"/>
+  <path d="m231 195 11 28-2 16 7-2-1-15-12-29Z" fill="#f6c574"/>
+  <path d="m207 205-19 121 20-2 7-121Zm17 0 10 122 9 1-11-126Z" fill="#723c56"/>
+  <path d="M534 0H387q21 46 69 66l22 127-14 139 30 8 16-5 31 6q-31-81-37-146-1-90 30-195Z" fill="#8d405a"/>
+  <path d="M534 0H437q15 34 40 46-1 52 13 145l12 4q-6-68 0-108 4 73 8 101 1-97 24-188Z" fill="#b95763"/>
+  <path d="M478 191q14 7 30-1l1 8q-19 10-31 1Z" fill="#f1b867"/>
+  <path d="m480 195-12 26-1 14 7 4-1-17 10-26Z" fill="#f6c574"/>
+  <!-- Two gently sagging strings of pennants and lights -->
+  <path d="M-10 24Q164 115 351 31 530 122 729 15" fill="none" stroke="#654252" stroke-width="3"/>
+  <g stroke="#8f5961" stroke-width="1.2" stroke-linejoin="round">
+    <path d="m12 35 23 9-6 26z" fill="#42ae98"/><path d="m62 51 24 6-9 27z" fill="#ffda7b"/><path d="m115 65 24 2-15 27Z" fill="#ce5764"/>
+    <path d="m171 68 25-2-8 26z" fill="#78c7ad"/><path d="m229 62 24-6-4 27z" fill="#ffc36f"/><path d="m286 52 24-7-2 24Z" fill="#b36886"/>
+    <path d="m371 41 24 10-6 23z" fill="#fbb477"/><path d="m428 61 24 5-10 27Z" fill="#60b5a4"/><path d="m489 72h24l-14 24Z" fill="#ffce69"/>
+    <path d="m548 72 24-2-8 26Z" fill="#e17c7b"/><path d="m606 63 23-6-5 26z" fill="#58ab9a"/><path d="m663 45 23-10-1 29Z" fill="#ffcd66"/>
+  </g>
+  <path d="M-8 99q167 68 351-43 204 111 385-11" fill="none" stroke="#895b5b" stroke-width="2"/>
+  <use href="#bulb" transform="translate(32 113) rotate(10)"/><use href="#bulb" transform="translate(94 120) rotate(4)"/><use href="#bulb" transform="translate(154 119)"/><use href="#bulb" transform="translate(212 110) rotate(-10)"/><use href="#bulb" transform="translate(270 91) rotate(-12)"/><use href="#bulb" transform="translate(328 65) rotate(-12)"/>
+  <use href="#bulb" transform="translate(382 75) rotate(10)"/><use href="#bulb" transform="translate(444 97) rotate(8)"/><use href="#bulb" transform="translate(506 107)"/><use href="#bulb" transform="translate(568 110) rotate(-4)"/><use href="#bulb" transform="translate(635 92) rotate(-9)"/><use href="#bulb" transform="translate(699 64) rotate(-14)"/>
+  <!-- Balloons lean in from either edge. -->
+  <g fill="none" stroke="#71505c" stroke-width="1.7"><path d="M48 194q-14 78 26 164t-10 92m43-269q-21 66-19 98 4 48-14 79m-61-117q1 82 61 117m578-148q20 81-7 147-10 34-9 82m58-265q2 94-49 183m-51-138q43 70 51 138"/></g>
+  <g transform="translate(47 141) rotate(-14)"><path d="M0 56q-38-13-41-58-1-39 34-46 41-6 48 34 9 42-41 70Z" fill="#328f91"/><path d="M-27-12q-2-21 17-27" fill="none" stroke="#93dfc6" stroke-width="6" stroke-linecap="round"/><path d="m0 54-5 9 10-1Z" fill="#287b7c"/></g>
+  <g transform="translate(106 143) rotate(14)"><path d="M0 45q-32-12-34-48 0-34 30-38 34-2 37 30 1 33-33 56Z" fill="#edbc68"/><path d="M-23-11q1-15 14-20" fill="none" stroke="#ffdf99" stroke-width="5" stroke-linecap="round"/><path d="m0 43-4 7 8 1Z" fill="#c78a55"/></g>
+  <g transform="translate(13 205) rotate(-18)"><path d="M0 43q-31-13-32-44 1-32 30-38 34-2 35 31 2 30-33 51Z" fill="#be5368"/><path d="M-22-11q0-13 12-19" fill="none" stroke="#f09999" stroke-width="5" stroke-linecap="round"/><path d="m0 42-4 7h8Z" fill="#9c475f"/></g>
+  <g transform="translate(653 155) rotate(-7)"><path d="M0 59q-42-18-43-59-1-42 36-47 39-7 48 35 5 39-41 71Z" fill="#c95473"/><path d="M-31-10q1-21 20-28" stroke="#fda7a2" stroke-width="6" stroke-linecap="round" fill="none"/><path d="m0 56-5 9 11-1Z" fill="#993f63"/></g>
+  <g transform="translate(698 137) rotate(17)"><path d="M0 47q-35-14-36-48-1-35 31-40 35-3 40 32 4 34-35 56Z" fill="#efb758"/><path d="M-24-11q0-15 13-21" stroke="#ffe5a0" stroke-width="5" stroke-linecap="round" fill="none"/><path d="m0 45-5 7h9Z" fill="#bd825c"/></g>
+  <g transform="translate(597 185) rotate(-17)"><path d="M0 42q-29-12-32-41-2-31 27-35 31-4 36 25 4 30-31 51Z" fill="#53aa9c"/><path d="M-22-9q2-16 13-19" stroke="#9cdac0" stroke-width="5" stroke-linecap="round" fill="none"/><path d="m0 40-4 7h9Z" fill="#39877e"/></g>
+  <!-- Satin-draped table, with a small stack of wrapped parcels -->
+  <path d="M104 365q241-41 519-1l59 176H45z" fill="#723e51"/>
+  <path d="M106 358q254-34 517 0l51 138-38-6-41 11-47-13-46 12-52-15-65 18-62-15-58 16-52-14-56 15-47-17-54 13Z" fill="url(#cloth)"/>
+  <path d="M105 359q167-34 518-1-213 36-518 1Z" fill="#fbd697"/>
+  <g fill="#b65859" opacity=".65"><path d="m144 369-37 113 37 15-11-18Zm74 7-18 110 16 6 2-35Zm117 4-11 108 28 7-13-28Zm109 0 7 106 31 8-18-26Zm122-6 26 122 20-5-19-22Z"/></g>
+  <path d="m65 479 45-11 45 16 55-14 52 14 60-15 63 14 63-16 54 15 48-13 45 13 41-11 30 6" fill="none" stroke="#f4b178" stroke-width="4"/>
+  <g transform="translate(122 319) rotate(-5)"><path d="m0 4 69 1 4 37-70 1Z" fill="#509e8d"/><path d="m27 6 12-1 2 38H29Z" fill="#ffd088"/><path d="M-3 2 72 1l1 9-76 1Z" fill="#78baa0"/><path d="m27 1 12-.2 1 10-13 .3Z" fill="#ffe1a3"/></g>
+  <g transform="translate(139 294) rotate(3)"><path d="M0 0h42v24H0z" fill="#d97275"/><path d="M15 0h8v24h-8z" fill="#ffd38e"/><path d="M-2-2h46v6H-2z" fill="#f39384"/><path d="M20 0q-20-16-24-7-1 7 24 7 10-15 17-12 8 7-17 12Z" fill="none" stroke="#fbd391" stroke-width="3.2"/></g>
+  <!-- Porcelain cake stand, buttercream and maraschino cherries -->
+  <g stroke-linejoin="round">
+    <ellipse cx="352" cy="362" rx="100" ry="8" fill="#dc9f72"/>
+    <path d="M340 326h25q-5 22 11 27l16 4q5 8-41 8-46-1-40-8l17-5q15-6 12-26Z" fill="#8db5ac" stroke="#6f7778" stroke-width="2"/>
+    <path d="M343 330h9q0 19-8 23l-14 5 24-1q0-11-1-27" fill="#b9d4b9"/>
+    <path d="M250 318q100-24 202 0-8 17-101 19-79-1-101-19Z" fill="#589494" stroke="#706876" stroke-width="2"/>
+    <ellipse cx="351" cy="318" rx="102" ry="12" fill="#cfdfc3" stroke="#7c8991" stroke-width="2"/>
+    <path d="M266 274h169l2 41q-2 12-86 14-81-2-86-13Z" fill="#e99b8b" stroke="#ae6b74" stroke-width="2"/>
+    <path d="M265 289q85 18 171-1v8q-75 16-171 0Z" fill="#ffc99a"/>
+    <path d="M265 274q82-25 170-2v13q-4 6-9 0-6-8-11 2-8 15-13 1-7-8-13 3-7 18-14 0-6-9-13 4-6 11-12-2-4-9-12-2-8 14-15 0-4-6-12-3-9 13-14-1-5-7-11-4-7 6-11-1l-8-2Z" fill="#fff0c6"/>
+    <ellipse cx="351" cy="273" rx="85" ry="10.5" fill="#fff2cb"/>
+    <path d="M293 244h117l2 29q-3 9-63 10-52 0-57-10Z" fill="#edaa95" stroke="#bc7d80" stroke-width="1.5"/>
+    <path d="M293 245q58-17 116-2v12q-4 5-8-1-4-4-8 1-8 11-12 0-4-5-8 2-6 9-11-1-5-5-10 2-4 8-11-1-4-4-10 0-5 5-10-2-4-4-10 1-4 3-8-2-4-3-10-2Z" fill="#ffe6b6"/>
+    <ellipse cx="352" cy="244" rx="59" ry="8.5" fill="#fff2cb"/>
+    <g fill="#c85a67"><circle cx="274" cy="274" r="4.5"/><circle cx="310" cy="280" r="4.5"/><circle cx="388" cy="280" r="4.5"/><circle cx="426" cy="273" r="4.5"/></g>
+    <g fill="#ffe0ad"><circle cx="271" cy="314" r="4"/><circle cx="285" cy="318" r="4"/><circle cx="302" cy="320" r="4"/><circle cx="323" cy="322" r="4"/><circle cx="347" cy="323" r="4"/><circle cx="371" cy="322" r="4"/><circle cx="394" cy="321" r="4"/><circle cx="415" cy="318" r="4"/><circle cx="431" cy="314" r="4"/></g>
+    <use href="#candle" transform="translate(322 221) rotate(-6) scale(.82)"/>
+    <use href="#candle" transform="translate(349 213) scale(1.03)"/>
+    <use href="#candle" transform="translate(378 220) rotate(6) scale(.83)"/>
+  </g>
+  <!-- Chester sits at cake height, tail lifted and one paw set forward. -->
+  <ellipse cx="527" cy="359" rx="48" ry="6" fill="#d9a578"/>
+  <path d="M536 345q28 8 39-7 7-10 1-23-5-10 1-17 6-5 12 1 4 5 0 9-4 3-6 1 12 23-1 39-14 18-45 10Z" fill="#35324a"/>
+  <path d="M504 292q-2 17-13 35-8 13-8 24-8 4-5 8l24 1q4-2 3-7l7-13-2 14q-8 3-5 7l36-1q16-5 14-22-3-22-19-37l-7-11Z" fill="#36334b"/>
+  <path d="M509 307q0 21-12 40l-2 9 7 1 7-17 6-10q0 15-6 24l6 1q12-21 10-35Z" fill="#4c4056"/>
+  <path d="m487 274 0-25 18 12q9-4 18-2l14-13 1 26q6 12-1 22-8 11-25 10-19-1-26-15-3-8 1-15Z" fill="#343248"/>
+  <path d="m490 254 11 8-10 4Zm37 7 8-10-1 15Z" fill="#af7775"/>
+  <path d="M489 279q7-7 15-2-4 10-12 6Zm27-1q5-7 15-7-2 10-12 12Z" fill="#f6ce73"/>
+  <path d="M496 277v6m25-8v7" stroke="#534252" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="m506 284 6-1-2 4Z" fill="#efaa90"/>
+  <path d="m499 289-19-1m20 4-18 4m35-9 21-6m-20 9 21-1" fill="none" stroke="#8c7681" stroke-width="1.45" stroke-linecap="round"/>
+  <path d="m498 301 32-5-6 11-17 11Z" fill="#67b3a1"/><path d="m509 305 14-3-12 10Z" fill="#8ad1b7"/>
+  <path d="m489 262 4-35 24 31Z" fill="#eda460"/><path d="m490 251 17-5 4 6-22 6Zm2-13 7-2 4 5-11 3Z" fill="#ae5366"/><path d="m486 262 33-7" fill="none" stroke="#ffe4a3" stroke-width="4" stroke-linecap="round"/><circle cx="493" cy="225" r="4.7" fill="#ffe4a3"/>
+  <!-- Loose paper confetti, scattered across the cloth and air -->
+  <g stroke-width="3" stroke-linecap="round" fill="none"><path d="m205 345 6 2m47 18 4 4m158-22 5-2m182 14 5 1M172 172l-4 7m426-14 7 5" stroke="#6ba993"/><path d="m184 359 6 1m41-14 4-2m195 21 9-3m135-20 6-1M147 212l8-2m399-19 3 7" stroke="#ca5d71"/></g>
+  <use href="#spark" transform="translate(570 120) scale(.63)"/><use href="#spark" transform="translate(149 245) scale(.55)"/><use href="#spark" transform="translate(563 239) scale(.72)"/>
+</svg>
