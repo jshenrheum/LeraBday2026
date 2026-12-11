@@ -35,9 +35,9 @@
   const demo = {
     released: true, signingOpen: true, giftUrl: "",
     notes: [
-      { id: "e1", name: "Signer 1", text: "Example clue. A favorite memory with Lera goes here.", sample: true },
-      { id: "e2", name: "Signer 2", text: "Example clue. Short ones work too. Happy birthday!", sample: true },
-      { id: "e3", name: "Signer 3", text: "Example clue. A thank-you for something specific she did, or a wish for her year ahead. Longer clues simply take more room.", sample: true },
+      { id: "e1", name: "Chester", text: "I kept the empty chair warm. Strictly detective work." },
+      { id: "e2", name: "The Case Presenter", text: "I lost my place halfway through presenting. You smiled and said, “Take your time. We want to hear what you think.” I still remember that." },
+      { id: "e3", name: "A First-Time Solver", text: "At my first VMR, yours was the first hello in the chat. Saving you a seat this time felt only fair." },
     ],
   };
 
@@ -325,7 +325,7 @@
     req.then((r) => {
       S.mine = { id: r.id, token: r.token, name: d.name, text: d.text };
       store.set("lera-card-mine", S.mine);
-      setStatus("sign-status", "Your clue is in the card. You can come back to this page and edit it before the big day.");
+      setStatus("sign-status", DEMO ? "Your sample clue is ready to preview in this tab." : "Your clue is in the card. You can come back to this page and edit it before the big day.");
       return loadInfo();
     }).catch((err) => setStatus("sign-status", err.message, true))
       .then(() => { btn.disabled = false; renderSign(); });
