@@ -51,14 +51,26 @@
       <fieldset class="note-kinds">
         <legend>What would you like to leave?</legend>
         <div class="note-options">
-          <label class="note-option">
-            <input id="kind-memory" type="radio" name="kind" value="memory" required aria-labelledby="memory-title" aria-describedby="memory-help">
-            <span><strong id="memory-title">Memory for a clue</strong><small id="memory-help">Lera flips your memory and uses a magnifying glass to discover who wrote it.</small></span>
-          </label>
-          <label class="note-option wish-option">
-            <input id="kind-wish" type="radio" name="kind" value="wish" required aria-labelledby="wish-title" aria-describedby="wish-help">
-            <span><strong id="wish-title">Happy birthday wish</strong><small id="wish-help">Your signed card will be waiting at her party when she solves the mystery.</small></span>
-          </label>
+          <div class="note-choice">
+            <label class="note-option">
+              <input id="kind-memory" type="radio" name="kind" value="memory" required aria-labelledby="memory-title" aria-describedby="memory-help">
+              <span><strong id="memory-title">Memory for a clue</strong><small id="memory-help">Lera flips your memory and uses a magnifying glass to discover who wrote it.</small></span>
+            </label>
+            <details class="sign-example" id="memory-example">
+              <summary>Example memory clue</summary>
+              <div class="example-paper"></div>
+            </details>
+          </div>
+          <div class="note-choice">
+            <label class="note-option wish-option">
+              <input id="kind-wish" type="radio" name="kind" value="wish" required aria-labelledby="wish-title" aria-describedby="wish-help">
+              <span><strong id="wish-title">Happy birthday wish</strong><small id="wish-help">Your signed card will be waiting at her party when she solves the mystery.</small></span>
+            </label>
+            <details class="sign-example" id="wish-example">
+              <summary>Example birthday card</summary>
+              <div class="example-paper"></div>
+            </details>
+          </div>
         </div>
       </fieldset>
       <div id="sign-details" hidden>

@@ -338,6 +338,17 @@
     const kind = $("sign-form").elements.kind.value;
     const wish = kind === "wish";
     const closed = S.info && !S.info.signingOpen;
+    const memoryPaper = $("memory-example").querySelector(".example-paper");
+    if (!memoryPaper.hasChildNodes()) {
+      memoryPaper.append(clueEl({
+        name: "Sam",
+        text: "At my first VMR, I almost deleted my guess from the chat. You asked me to walk you through it. That was the first time I unmuted.",
+      }, 1, true));
+      $("wish-example").querySelector(".example-paper").append(wishEl({
+        name: "Alex",
+        text: "Happy birthday, Lera! I’m so glad we met through CPS. I hope you get an extra slice of cake today!",
+      }));
+    }
     $("sign-details").hidden = !kind;
     $("note-label").textContent = wish ? "Your birthday wish" : "Your memory";
     $("signer-note").placeholder = wish ? "Happy birthday, Lera! I hope…" : "I still remember the time you…";
@@ -367,6 +378,8 @@
   for (const option of $("sign-form").elements.kind) {
     option.addEventListener("change", () => {
       if (!savingNote) setStatus("sign-status", "");
+      $("memory-example").open = option.value === "memory";
+      $("wish-example").open = option.value === "wish";
       renderSign();
       storeDraft();
     });

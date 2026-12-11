@@ -329,6 +329,19 @@ button { cursor: pointer; }
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
   gap: 12px;
 }
+.note-choice { min-width: 0; }
+.sign-example { margin-top: 4px; }
+.sign-example summary {
+  width: fit-content;
+  max-width: 100%;
+  padding: 10px 6px;
+  color: #34594d;
+  cursor: pointer;
+  font-size: .9rem;
+  font-weight: 700;
+}
+#wish-example summary { color: #783b4b; }
+.example-paper { padding: 0 4px 6px 1px; }
 .note-option {
   --option-ink: #285e52;
   --option-paper: #e6efdf;
