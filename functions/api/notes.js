@@ -1,0 +1,52 @@
+import { json, db, isAdmin, getSettings, clean, ipTag, fail, LIMITS } from "../../lib/core.js";
+
+// GET /api/notes: card status. Notes are included only after release, or for the admin.
+export async function onRequestGet({ request, env }) {
+  try {
+    const DB = await db(env);
+    const s = await getSettings(DB);
+    const admin = isAdmin(request, env);
+    const count = (await DB.prepare("SELECT COUNT(*) AS n FROM notes WHERE hidden = 0").first()).n;
+    const out = { released: s.released, signingOpen: s.signingOpen, count, notes: [], giftUrl: "" };
+    if (admin) {
+      out.admin = true;
+      out.giftUrl = s.giftUrl;
+      out.notes = (await DB.prepare("SELECT id, name, text, hidden, created_at FROM notes ORDER BY created_at").all()).results;
+    } else if (s.released) {
+      out.giftUrl = s.giftUrl;
+      out.notes = (await DB.prepare("SELECT id, name, text FROM notes WHERE hidden = 0 ORDER BY created_at").all()).results;
+    }
+    return json(out);
+  } catch (e) {
+    return fail(e);
+  }
+}
+
+// POST /api/notes: add a clue. Returns an id and a private token for later edits.
+export async function onRequestPost({ request, env }) {
+  try {
+    const DB = await db(env);
+    const s = await getSettings(DB);
+    if (!s.signingOpen) return json({ error: "Signing is closed." }, 403);
+    const body = await request.json().catch(() => ({}));
+    const name = clean(body.name, LIMITS.name);
+    const text = clean(body.text, LIMITS.text);
+    if (!name) return json({ error: `Add your name (up to ${LIMITS.name} characters).` }, 400);
+    if (!text) return json({ error: `Add a note (up to ${LIMITS.text} characters).` }, 400);
+
+    const ip = await ipTag(request, env);
+    const now = Date.now();
+    const recent = (await DB.prepare("SELECT COUNT(*) AS n FROM notes WHERE ip = ? AND created_at > ?").bind(ip, now - 3600000).first()).n;
+    if (recent >= LIMITS.perHour) return json({ error: "Too many notes from this connection. Try again in an hour." }, 429);
+    const total = (await DB.prepare("SELECT COUNT(*) AS n FROM notes").first()).n;
+    if (total >= LIMITS.total) return json({ error: "The card is full." }, 403);
+
+    const id = crypto.randomUUID();
+    const token = crypto.randomUUID() + crypto.randomUUID();
+    await DB.prepare("INSERT INTO notes (id, name, text, token, ip, hidden, created_at) VALUES (?, ?, ?, ?, ?, 0, ?)")
+      .bind(id, name, text, token, ip, now).run();
+    return json({ id, token }, 201);
+  } catch (e) {
+    return fail(e);
+  }
+}
