@@ -323,6 +323,23 @@ button { cursor: pointer; }
 }
 
 .note-kinds { min-inline-size: 0; margin: 0; padding: 0; border: 0; }
+.card-walkthrough h2 { margin-bottom: 10px; font-size: 22px; }
+.scene-previews {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px; margin: 0; padding: 0; list-style: none;
+}
+.scene-previews a {
+  display: grid; place-items: center; overflow: hidden; cursor: zoom-in;
+  aspect-ratio: 1.25; border-radius: 6px; background: #181e35;
+}
+.scene-previews img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.scene-previews p { margin: 7px 0 0; font-size: .88rem; line-height: 1.4; }
+.scene-previews strong { display: block; margin-bottom: 2px; }
+@media (max-width: 500px) {
+  .scene-previews { grid-template-columns: 1fr; }
+  .scene-previews li { display: grid; grid-template-columns: 35% 1fr; align-items: center; gap: 12px; }
+  .scene-previews p { margin: 0; }
+}
 .note-kinds legend { margin-bottom: 9px; padding: 0; font-weight: 700; }
 .note-options {
   display: grid;
