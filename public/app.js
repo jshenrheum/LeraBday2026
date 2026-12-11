@@ -417,6 +417,35 @@
 
   const adminHeaders = () => ({ "x-admin-key": S.adminKey });
 
+  function csvCell(value) {
+    // Keep spreadsheet apps from evaluating a contributor's text as a formula.
+    const plain = /^[\s\uFEFF]*[=+\-@＝＋－＠]|^[\t\r\n]/u.test(value) ? "'" + value : value;
+    return '"' + plain.replace(/"/g, '""') + '"';
+  }
+
+  $("download-notes").addEventListener("click", async () => {
+    const button = $("download-notes");
+    button.disabled = true;
+    try {
+      const info = await api("GET", "/api/notes", null, adminHeaders());
+      if (!info.admin) throw new Error("Unlock the organizer page to download messages.");
+      const lines = ["Name,Message", ...info.notes.map(note => [note.name, note.text].map(csvCell).join(","))];
+      const file = new Blob(["\uFEFF" + lines.join("\r\n") + "\r\n"], { type: "text/csv;charset=utf-8" });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(file);
+      link.download = "Lera-birthday-messages.csv";
+      document.body.append(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+      setStatus("admin-status", "Downloaded " + info.notes.length + (info.notes.length === 1 ? " message." : " messages."));
+    } catch (error) {
+      setStatus("admin-status", error.message, true);
+    } finally {
+      button.disabled = false;
+    }
+  });
+
   function adminNoteEl(n) {
     const box = el("div", "admin-note" + (n.hidden ? " is-hidden" : ""));
     const kindField = el("label", "field", "Note type");
