@@ -218,10 +218,35 @@ button { cursor: pointer; }
 .card { animation: rise .6s ease both; padding-bottom: 80px; }
 @keyframes rise { from { opacity: 0; transform: translateY(16px); } }
 .greet {
-  max-width: 720px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(88px, 18vw, 148px);
+  grid-template-areas: "label photo" "title photo" "intro photo";
+  align-content: center;
+  align-items: end;
+  column-gap: clamp(16px, 3vw, 32px);
+  max-width: 760px;
   margin-inline: auto;
-  padding: clamp(44px, 8vw, 88px) 20px 28px;
-  text-align: center;
+  padding: clamp(38px, 6vw, 70px) 24px 30px;
+}
+.greet .eyebrow { grid-area: label; }
+.greet .board-title { grid-area: title; }
+.greet .wall-intro { grid-area: intro; margin: 0; align-self: start; }
+.witness-photo {
+  grid-area: photo;
+  align-self: center;
+  margin: 0;
+  padding: 5px 5px 3px;
+  color: #383044;
+  background: #f5ead1;
+  box-shadow: 2px 5px 0 #0e1426;
+  transform: rotate(4deg);
+}
+.witness-photo img { display: block; width: 100%; height: auto; }
+.witness-photo figcaption { padding: 4px 0 1px; text-align: center; font: clamp(12px, 2vw, 19px)/1.2 var(--hand); }
+@media (max-width: 540px) {
+  .greet { grid-template-areas: "label photo" "title photo" "intro intro"; row-gap: 3px; }
+  .greet .board-title { align-self: start; }
+  .greet .wall-intro { margin-top: 12px; }
 }
 .board-title {
   margin: 9px 0 15px;
