@@ -3,48 +3,50 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lera's birthday card</title>
-<meta name="claude:search" content="A group birthday e-card for Lera from her CPS family, styled as a retro cartoon mystery called The Case of the Birthday Girl. A title card with a crooked house under a full moon opens into a greeting and a wall of clue cards, one per signer, then a Solve the case reveal. A signing view lets each person add a clue and preview it. Also called a group greeting card.">
+<title>The Mystery of the Missing CP Solver</title>
+<meta name="description" content="Detective Chester is off duty. His assistant, Lera, has a missing CP Solver to find.">
+<meta property="og:title" content="The Mystery of the Missing CP Solver">
+<meta property="og:description" content="An empty chair at CPS Manor. A sleeping detective. A case for his assistant, Lera.">
+<meta name="theme-color" content="#151a32">
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Lilita+One&family=Patrick+Hand&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="clues.css">
 </head>
 <body>
 
 <p class="demo-bar" id="demo-bar" hidden>Preview with example clues. Nothing typed here is saved.</p>
 
-<!-- Title card: what Lera sees first -->
-<section class="stage" id="stage" aria-label="Title card">
-  <div class="scene" id="scene">
-    <svg viewBox="0 0 342 190" role="img" aria-label="A crooked house on a hill under a full moon">
-      <rect width="342" height="190" fill="#46307e"/>
-      <circle cx="268" cy="52" r="36" fill="#f6dc8a"/><circle cx="256" cy="42" r="6" fill="#e9c96a"/><circle cx="280" cy="64" r="4" fill="#e9c96a"/>
-      <circle cx="40" cy="30" r="2" fill="#fff"/><circle cx="96" cy="54" r="1.5" fill="#fff"/><circle cx="150" cy="22" r="2" fill="#fff"/><circle cx="318" cy="118" r="1.5" fill="#fff"/><circle cx="22" cy="92" r="1.5" fill="#fff"/>
-      <path d="M0 190 Q171 118 342 190 Z" fill="#1c1136"/>
-      <path d="M52 176 L58 112 M58 142 L38 120 M58 130 L78 106 M58 118 L50 98" stroke="#1c1136" stroke-width="5" stroke-linecap="round" fill="none"/>
-      <polygon points="122,152 128,84 214,80 222,152" fill="#1c1136"/><polygon points="114,90 170,40 230,84" fill="#1c1136"/>
-      <rect x="196" y="44" width="22" height="42" fill="#1c1136"/><polygon points="190,46 207,16 224,46" fill="#1c1136"/>
-      <rect class="win" x="140" y="102" width="16" height="22" rx="2" fill="#f2c14e"/><rect class="win" x="182" y="100" width="16" height="22" rx="2" fill="#f2c14e"/><rect class="win" x="202" y="56" width="10" height="14" rx="2" fill="#f2c14e"/>
-      <rect x="161" y="126" width="18" height="26" rx="3" fill="#46307e"/>
-      <path class="bat" d="M92 70 q6 -8 12 0 q6 -8 12 0" stroke="#1c1136" stroke-width="3" fill="none" stroke-linecap="round"/>
-      <path class="bat b2" d="M286 104 q5 -7 10 0 q5 -7 10 0" stroke="#1c1136" stroke-width="3" fill="none" stroke-linecap="round"/>
-    </svg>
-    <div class="beam" aria-hidden="true"></div>
+<!-- The envelope the recipient opens to enter the mystery. -->
+<section class="stage" id="stage" aria-labelledby="title">
+  <div class="case-cover">
+    <header class="case-masthead">
+      <span class="masthead-mark" aria-hidden="true"></span>
+      <span>CPS Case Files</span>
+    </header>
+    <div class="cover-spread">
+      <figure class="scene" id="scene">
+        <img src="art/case-house.svg" width="640" height="480" alt="Detective Chester sleeps belly-up by the moonlit manor path. Three cartoon Z’s rise above his head.">
+        <div class="beam" aria-hidden="true"></div>
+      </figure>
+      <div class="cover-copy">
+        <h1 class="cover-title" id="title"><span class="title-prefix">The Mystery of the</span> <span class="title-emphasis">Missing CP Solver</span></h1>
+        <p class="cover-letter">Dear Lera, there’s an empty chair at CPS Manor. I’d investigate, but I’m in the middle of a very important nap. I’ve left the clues for you, my trusty assistant. Can you find our missing solver?</p>
+        <p class="from">— Detective Chester, off duty</p>
+        <button class="btn big case-action" id="open" type="button" disabled>Loading the case</button>
+        <p class="hint" id="open-hint" role="status"></p>
+      </div>
+    </div>
   </div>
-  <p class="eyebrow">A CPS mystery</p>
-  <h1 class="title" id="title">The Case of the Birthday Girl</h1>
-  <p class="from">From your CPS family</p>
-  <button class="btn big" id="open" type="button" disabled>Loading the case</button>
-  <p class="hint" id="open-hint" role="status"></p>
 </section>
 
 <!-- Signing view (#sign) -->
 <section class="panel-wrap" id="sign" hidden>
   <div class="panel">
-    <p class="eyebrow dark">The Case of the Birthday Girl</p>
+    <p class="eyebrow dark">The Mystery of the Missing CP Solver</p>
     <h1>Leave a clue for Lera</h1>
-    <p id="sign-intro">We are making Lera a birthday card that works like a cartoon mystery. Every note is a clue about why she is great. Add yours below.</p>
+    <p id="sign-intro">Help lead Lera to her surprise birthday party. Share a memory or a little detail she’ll recognize about our missing solver. Birthday wishes are welcome, too. Sign in the name field so she can discover who wrote your note.</p>
     <form id="sign-form" novalidate>
       <div class="field"><label for="signer-name">Your name</label><input id="signer-name" type="text" maxlength="40" autocomplete="name" placeholder="How you want to sign"></div>
       <div class="field"><label for="signer-note">Your clue</label><textarea id="signer-note" maxlength="500" placeholder="A memory, a thank-you, a birthday wish"></textarea><span class="count" id="count">0 / 500</span></div>
@@ -86,27 +88,36 @@
 <!-- Inside the card -->
 <main class="card" id="card" hidden>
   <header class="greet">
-    <p class="eyebrow">Case file opened</p>
-    <h1 class="title">Happy birthday, Lera</h1>
-    <p class="lede">We appreciate you so much.</p>
-    <p class="hint">Scroll to read the clues</p>
+    <p class="eyebrow">CPS Case Files</p>
+    <h1 class="board-title" id="clue-title" tabindex="-1">The witness notes</h1>
+    <figure class="witness-photo">
+      <img src="art/chester-asleep.webp" width="512" height="683" alt="Chester asleep on his back, paws curled and cheek against the wood, with three Z’s floating above his head.">
+      <figcaption>Detective Chester<br>Off duty</figcaption>
+    </figure>
+    <p class="wall-intro">Flip a witness note to read it, then use Chester’s magnifying glass to see who signed it.</p>
   </header>
   <p class="wall-count" id="wall-count"></p>
   <div class="wall" id="wall"></div>
   <div class="solve">
-    <button class="btn big" id="solve" type="button">Solve the case</button>
+    <button class="btn big case-action" id="solve" type="button">Solve the mystery</button>
   </div>
-  <section class="verdict" id="verdict" hidden>
-    <p class="stamp">Case closed</p>
-    <h2>It was Lera all along!</h2>
-    <p>Every clue pointed to the same person. Happy birthday from your CPS family.</p>
-    <div class="credits">
-      <p class="label light">Clues left by</p>
-      <p id="credits"></p>
+  <section class="verdict" id="verdict" aria-labelledby="party-heading" tabindex="-1" hidden>
+    <div class="party-picture">
+      <img src="art/party-room.svg" width="640" height="480" loading="lazy" alt="Three Z’s drift above Chester as he sleeps beside the birthday cake, curled paws next to his party hat.">
     </div>
-    <div class="gift" id="gift" hidden>
-      <p><b>Post-credits scene.</b> A small gift from all of us.</p>
-      <a class="btn" id="gift-link" href="#" rel="noopener">Open your gift</a>
+    <div class="party-letter">
+      <p class="stamp">Case closed</p>
+      <h2 id="party-heading">Surprise, Lera!</h2>
+      <p class="party-story">The missing CP Solver was <strong>you</strong>. We saved you a seat at your own birthday party.</p>
+      <p class="party-wish">Happy birthday, with love from your CPS family.</p>
+      <div class="credits" hidden>
+        <p class="label light">Signatures you uncovered</p>
+        <p id="credits"></p>
+      </div>
+      <div class="gift" id="gift" hidden>
+        <p>One more surprise from all of us.</p>
+        <a class="btn" id="gift-link" href="#" rel="noopener">Open your gift</a>
+      </div>
     </div>
   </section>
 </main>

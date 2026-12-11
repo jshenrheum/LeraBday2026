@@ -2,9 +2,9 @@
   "name": "lera-birthday-card",
   "private": true,
   "scripts": {
-    "dev": "wrangler pages dev public --d1 DB --binding ADMIN_KEY=dev-key --port 8788"
+    "dev": "wrangler dev --var ADMIN_KEY:dev-key --port 8788"
   },
   "devDependencies": {
-    "wrangler": "^4"
+    "wrangler": "^4.135.0"
   }
 }
