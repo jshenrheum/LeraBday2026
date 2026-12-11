@@ -16,7 +16,7 @@
 </head>
 <body>
 
-<p class="demo-bar" id="demo-bar" hidden>Preview with example clues. Nothing typed here is saved.</p>
+<p class="demo-bar" id="demo-bar" hidden>Preview with sample memories and birthday wishes. Changes last for this visit.</p>
 
 <!-- The envelope the recipient opens to enter the mystery. -->
 <section class="stage" id="stage" aria-labelledby="title">
@@ -45,16 +45,33 @@
 <section class="panel-wrap" id="sign" hidden>
   <div class="panel">
     <p class="eyebrow dark">The Mystery of the Missing CP Solver</p>
-    <h1>Leave a clue for Lera</h1>
-    <p id="sign-intro">Help lead Lera to her surprise birthday party. Share a memory or a little detail she’ll recognize about our missing solver. Birthday wishes are welcome, too. Sign in the name field so she can discover who wrote your note.</p>
+    <h1>Sign Lera’s birthday card</h1>
+    <p id="sign-intro">Chester is napping through party prep. Help him leave a little surprise for Lera.</p>
     <form id="sign-form" novalidate>
-      <div class="field"><label for="signer-name">Your name</label><input id="signer-name" type="text" maxlength="40" autocomplete="name" placeholder="How you want to sign"></div>
-      <div class="field"><label for="signer-note">Your clue</label><textarea id="signer-note" maxlength="500" placeholder="A memory, a thank-you, a birthday wish"></textarea><span class="count" id="count">0 / 500</span></div>
-      <p class="label">How Lera will see it</p>
-      <div id="my-preview"></div>
-      <div class="row">
-        <button class="btn" id="submit" type="submit">Add my clue to the card</button>
-        <button class="btn ghost" id="watch" type="button">Watch it open like Lera will</button>
+      <fieldset class="note-kinds">
+        <legend>What would you like to leave?</legend>
+        <div class="note-options">
+          <label class="note-option">
+            <input id="kind-memory" type="radio" name="kind" value="memory" required aria-labelledby="memory-title" aria-describedby="memory-help">
+            <span><strong id="memory-title">Memory for a clue</strong><small id="memory-help">Lera flips your memory and uses a magnifying glass to discover who wrote it.</small></span>
+          </label>
+          <label class="note-option wish-option">
+            <input id="kind-wish" type="radio" name="kind" value="wish" required aria-labelledby="wish-title" aria-describedby="wish-help">
+            <span><strong id="wish-title">Happy birthday wish</strong><small id="wish-help">Your signed card will be waiting at her party when she solves the mystery.</small></span>
+          </label>
+        </div>
+      </fieldset>
+      <div id="sign-details" hidden>
+        <div class="field"><label for="signer-name">Your name</label><input id="signer-name" type="text" maxlength="40" autocomplete="name" placeholder="How you want to sign" required></div>
+        <div class="field"><label for="signer-note" id="note-label">Your note</label><textarea id="signer-note" maxlength="500" aria-describedby="count" required></textarea><span class="count" id="count">0 / 500</span></div>
+        <div id="preview-wrap" hidden>
+          <p class="label">How Lera will see it</p>
+          <div id="my-preview"></div>
+        </div>
+        <div class="row">
+          <button class="btn" id="submit" type="submit">Add to the card</button>
+          <button class="btn ghost" id="watch" type="button">Preview Lera’s card</button>
+        </div>
       </div>
       <p class="status" id="sign-status" role="status"></p>
     </form>
@@ -94,7 +111,7 @@
       <img src="art/chester-asleep.webp" width="512" height="683" alt="Chester asleep on his back, paws curled and cheek against the wood, with three Z’s floating above his head.">
       <figcaption>Detective Chester<br>Off duty</figcaption>
     </figure>
-    <p class="wall-intro">Flip a witness note to read it, then use Chester’s magnifying glass to see who signed it.</p>
+    <p class="wall-intro" id="wall-intro"></p>
   </header>
   <p class="wall-count" id="wall-count"></p>
   <div class="wall" id="wall"></div>
@@ -119,6 +136,11 @@
         <a class="btn" id="gift-link" href="#" rel="noopener">Open your gift</a>
       </div>
     </div>
+  </section>
+  <section class="birthday-wishes" id="birthday-wishes" aria-labelledby="wishes-heading" hidden>
+    <h2 id="wishes-heading">Birthday wishes for you</h2>
+    <div class="wish-list" id="wish-list"></div>
+    <p class="sealed-wishes" id="sealed-wishes" hidden></p>
   </section>
 </main>
 <button class="back" id="back" type="button" hidden>Back to signing</button>

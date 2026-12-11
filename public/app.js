@@ -14,12 +14,12 @@
   };
 
   const S = {
-    info: null,        // { released, signingOpen, count, notes, giftUrl }
+    info: null,        // Public card status, visible counts and released notes.
     error: "",
     opened: false,     // title card has been opened
     preview: false,    // a signer is previewing Lera's view
     solved: false,
-    mine: store.get("lera-card-mine"),   // { id, token, name, text } once submitted
+    mine: store.get("lera-card-mine"),
     adminKey: "",
   };
 
@@ -35,9 +35,10 @@
   const demo = {
     released: true, signingOpen: true, giftUrl: "",
     notes: [
-      { id: "e1", name: "Chester", text: "I kept the empty chair warm. Strictly detective work." },
-      { id: "e2", name: "The Case Presenter", text: "I lost my place halfway through presenting. You smiled and said, “Take your time. We want to hear what you think.” I still remember that." },
-      { id: "e3", name: "A First-Time Solver", text: "At my first VMR, yours was the first hello in the chat. Saving you a seat this time felt only fair." },
+      { id: "e1", kind: "memory", name: "Chester", text: "I kept the empty chair warm. Strictly detective work." },
+      { id: "e2", kind: "memory", name: "The Case Presenter", text: "I lost my place halfway through presenting. You smiled and said, “Take your time. We want to hear what you think.” I still remember that." },
+      { id: "e3", kind: "memory", name: "A First-Time Solver", text: "At my first VMR, yours was the first hello in the chat. Saving you a seat this time felt only fair." },
+      { id: "e4", kind: "wish", name: "A CPS friend", text: "Happy birthday, Lera! I hope someone saves you the corner piece of cake." },
     ],
   };
 
@@ -48,10 +49,11 @@
       const admin = !!(headers && headers["x-admin-key"]);
       const visible = demo.notes.filter((n) => !n.hidden);
       const notes = admin ? demo.notes : demo.released ? visible : [];
-      return { released: demo.released, signingOpen: demo.signingOpen, giftUrl: admin || demo.released ? demo.giftUrl : "", admin, notes, count: visible.length };
+      const wishCount = visible.filter((n) => n.kind === "wish").length;
+      return { released: demo.released, signingOpen: demo.signingOpen, giftUrl: admin || demo.released ? demo.giftUrl : "", admin, notes, count: visible.length, memoryCount: visible.length - wishCount, wishCount };
     }
     if (path === "/api/settings") { Object.assign(demo, body); return { ok: true }; }
-    if (method === "POST") { const n = { id: "d" + Date.now(), name: body.name, text: body.text }; demo.notes.push(n); return { id: n.id, token: "demo" }; }
+    if (method === "POST") { const n = { id: "d" + Date.now(), name: body.name, text: body.text, kind: body.kind ?? "memory" }; demo.notes.push(n); return { id: n.id, token: "demo" }; }
     if (!note) throw new Error("Not allowed.");
     if (method === "PUT") { Object.assign(note, body); return { ok: true }; }
     if (method === "DELETE") { demo.notes.splice(demo.notes.indexOf(note), 1); return { ok: true }; }
@@ -203,13 +205,53 @@
     return el("p", "clue sealed-clue", text);
   }
 
-  function draft() { return { name: $("signer-name").value.trim(), text: $("signer-note").value.trim() }; }
+  function draft() {
+    return {
+      kind: $("sign-form").elements.kind.value,
+      name: $("signer-name").value.trim(),
+      text: $("signer-note").value.trim(),
+    };
+  }
 
   /* ---------- Lera's view ---------- */
+
+  function wishEl(note) {
+    const card = el("article", "wish-card");
+    card.append(el("p", "wish-message", note.text), el("p", "wish-signature", "— " + (note.name || "Your name")));
+    return card;
+  }
+
+  function notesForCard() {
+    const notes = S.info.released ? S.info.notes : [];
+    if (!S.preview) return notes;
+    const current = draft();
+    const previewNote = current.text ? current : S.mine;
+    if (!previewNote) return notes;
+    if (S.mine && notes.some((note) => note.id === S.mine.id)) {
+      return notes.map((note) => note.id === S.mine.id ? previewNote : note);
+    }
+    return [...notes, previewNote];
+  }
+
+  function otherSealedNotes(kind) {
+    if (S.info.released) return 0;
+    const total = kind === "wish" ? (S.info.wishCount ?? 0) : (S.info.memoryCount ?? S.info.count);
+    const ownKind = S.mine && (S.mine.kind || "memory");
+    return Math.max(0, total - (ownKind === kind ? 1 : 0));
+  }
 
   function updateVerdict() {
     $("solve").hidden = S.solved;
     $("verdict").hidden = !S.solved;
+    const wishes = S.solved ? notesForCard().filter((note) => note.kind === "wish") : [];
+    const sealedWishes = S.solved ? otherSealedNotes("wish") : 0;
+    $("wish-list").replaceChildren(...wishes.map(wishEl));
+    $("birthday-wishes").hidden = !wishes.length && !sealedWishes;
+    $("sealed-wishes").hidden = !sealedWishes;
+    if (sealedWishes) {
+      $("sealed-wishes").textContent = sealedWishes === 1 ? "One birthday card is sealed until the party."
+        : sealedWishes + " birthday cards are sealed until the party.";
+    }
     const gift = S.solved && S.info && S.info.released && /^https:\/\//.test(S.info.giftUrl);
     $("gift").hidden = !gift;
     if (gift) $("gift-link").href = S.info.giftUrl;
@@ -220,26 +262,19 @@
   function renderCard() {
     const wall = $("wall");
     wall.replaceChildren();
-    const info = S.info;
-    const current = draft();
-    const previewNote = S.preview && (current.text ? current : S.mine);
-    let notes = info.released ? info.notes : [];
-    if (previewNote) {
-      const mine = notes.findIndex((note) => note.id === S.mine?.id);
-      notes = notes.slice();
-      if (mine >= 0) notes[mine] = previewNote;
-      else notes.push(previewNote);
-    }
-    notes.forEach((note, index) => wall.append(clueEl(note, index + 1)));
+    const memories = notesForCard().filter((note) => note.kind !== "wish");
+    memories.forEach((note, index) => wall.append(clueEl(note, index + 1)));
+    const sealed = otherSealedNotes("memory");
+    for (let i = 0; i < Math.min(sealed, 3); i++) wall.append(sealedClue("Sealed until the case opens."));
+    if (sealed > 3) wall.append(sealedClue("And " + (sealed - 3) + " more sealed clues."));
 
-    let sealed = 0;
-    if (!info.released) {
-      sealed = Math.max(0, info.count - (S.mine ? 1 : 0));
-      for (let i = 0; i < Math.min(sealed, 3); i++) wall.append(sealedClue("Sealed until the case opens."));
-      if (sealed > 3) wall.append(sealedClue("And " + (sealed - 3) + " more sealed clues."));
-    }
-    const count = notes.length + sealed;
-    $("wall-count").textContent = count ? count + (count === 1 ? " witness note" : " witness notes") : "The witnesses haven’t left any notes yet.";
+    const count = memories.length + sealed;
+    $("wall-count").hidden = !count;
+    $("wall-count").textContent = count + (count === 1 ? " memory clue" : " memory clues");
+    $("clue-title").textContent = count ? "The witness notes" : "The last door";
+    $("wall-intro").textContent = count ? "Flip a memory clue, then use Chester’s magnifying glass to see who left it."
+      : "You hear familiar voices behind the door. Someone whispers, “She’s here!”";
+    $("solve").textContent = count ? "Solve the mystery" : "Open the door";
     updateVerdict();
   }
 
@@ -287,48 +322,79 @@
 
   /* ---------- Signing ---------- */
 
+  let savingNote = false;
+
   function renderPreview() {
     const d = draft(), box = $("my-preview");
+    $("preview-wrap").hidden = !d.kind || !d.text;
+    if ($("preview-wrap").hidden) { box.replaceChildren(); return; }
     const flipped = !!box.querySelector(".clue-reverse:not([hidden])");
-    const node = d.text ? clueEl(d, 1, flipped) : sealedClue("Your clue will appear here as you write.");
-    box.replaceChildren(node);
+    box.replaceChildren(d.kind === "wish" ? wishEl(d) : clueEl(d, 1, flipped));
   }
 
   function setStatus(id, text, bad) { const s = $(id); s.textContent = text; s.classList.toggle("bad", !!bad); }
 
   function renderSign() {
+    const kind = $("sign-form").elements.kind.value;
+    const wish = kind === "wish";
     const closed = S.info && !S.info.signingOpen;
-    $("submit").textContent = S.mine ? "Save my changes" : "Add my clue to the card";
-    $("submit").disabled = !!closed || !!S.error;
+    $("sign-details").hidden = !kind;
+    $("note-label").textContent = wish ? "Your birthday wish" : "Your memory";
+    $("signer-note").placeholder = wish ? "Happy birthday, Lera! I hope…" : "I still remember the time you…";
+    $("submit").textContent = S.mine ? "Save my changes" : wish ? "Add my birthday wish" : "Add my memory clue";
+    $("submit").disabled = savingNote || !S.info || !!closed || !!S.error;
+    $("watch").disabled = !S.info || !!S.error;
     if (S.error) setStatus("sign-status", S.error, true);
-    else if (closed) setStatus("sign-status", "Signing is closed. Message Jeffrey if you still want to add a clue.", true);
+    else if (closed) setStatus("sign-status", "Signing is closed. Message Jeffrey if you’d still like to add a note.", true);
     renderPreview();
+  }
+
+  function storeDraft() {
+    store.set("lera-card-draft", {
+      noteId: S.mine?.id || null, kind: $("sign-form").elements.kind.value,
+      name: $("signer-name").value, text: $("signer-note").value,
+    });
   }
 
   function onType() {
     $("count").textContent = $("signer-note").value.length + " / 500";
+    if (!savingNote && !S.error && S.info?.signingOpen) setStatus("sign-status", "");
     renderPreview();
-    store.set("lera-card-draft", { name: $("signer-name").value, text: $("signer-note").value });
+    storeDraft();
   }
   $("signer-name").addEventListener("input", onType);
   $("signer-note").addEventListener("input", onType);
+  for (const option of $("sign-form").elements.kind) {
+    option.addEventListener("change", () => {
+      if (!savingNote) setStatus("sign-status", "");
+      renderSign();
+      storeDraft();
+    });
+  }
 
   $("sign-form").addEventListener("submit", (e) => {
     e.preventDefault();
+    if (savingNote || !S.info?.signingOpen || S.error) return;
     const d = draft();
-    if (!d.name) { setStatus("sign-status", "Add your name so Lera knows who left the clue.", true); $("signer-name").focus(); return; }
-    if (!d.text) { setStatus("sign-status", "Write your clue first.", true); $("signer-note").focus(); return; }
-    const btn = $("submit"); btn.disabled = true; setStatus("sign-status", "Saving your clue…");
+    const wish = d.kind === "wish";
+    if (!d.kind) { setStatus("sign-status", "Choose a memory or a birthday wish.", true); $("kind-memory").focus(); return; }
+    if (!d.name) { setStatus("sign-status", "Add your name to sign your note.", true); $("signer-name").focus(); return; }
+    if (!d.text) { setStatus("sign-status", wish ? "Write your birthday wish first." : "Write your memory first.", true); $("signer-note").focus(); return; }
+    savingNote = true;
+    $("submit").disabled = true;
+    setStatus("sign-status", "Saving your note…");
     const req = S.mine
       ? api("PUT", "/api/notes/" + S.mine.id, d, { "x-note-token": S.mine.token }).then(() => ({ id: S.mine.id, token: S.mine.token }))
       : api("POST", "/api/notes", d);
     req.then((r) => {
-      S.mine = { id: r.id, token: r.token, name: d.name, text: d.text };
+      S.mine = { id: r.id, token: r.token, ...d };
       store.set("lera-card-mine", S.mine);
-      setStatus("sign-status", DEMO ? "Your sample clue is ready to preview in this tab." : "Your clue is in the card. You can come back to this page and edit it before the big day.");
+      storeDraft();
+      const confirmation = wish ? "Your birthday wish is on the party table." : "Your memory is on the clue board.";
+      setStatus("sign-status", DEMO ? "Your sample note is ready to preview in this tab." : confirmation + " You can edit it here while signing is open.");
       return loadInfo();
     }).catch((err) => setStatus("sign-status", err.message, true))
-      .then(() => { btn.disabled = false; renderSign(); });
+      .finally(() => { savingNote = false; renderSign(); });
   });
 
   $("watch").addEventListener("click", () => { signatures.clear(); S.preview = true; S.opened = false; S.solved = false; location.hash = ""; window.scrollTo(0, 0); });
@@ -340,22 +406,29 @@
 
   function adminNoteEl(n) {
     const box = el("div", "admin-note" + (n.hidden ? " is-hidden" : ""));
+    const kindField = el("label", "field", "Note type");
+    const kind = el("select");
+    kind.setAttribute("aria-label", "Note type for " + n.name);
+    kind.add(new Option("Memory for a clue", "memory"));
+    kind.add(new Option("Happy birthday wish", "wish"));
+    kind.value = n.kind || "memory";
+    kindField.append(kind);
     const name = el("input"); name.type = "text"; name.maxLength = 40; name.value = n.name; name.setAttribute("aria-label", "Name");
-    const text = el("textarea"); text.maxLength = 500; text.value = n.text; text.setAttribute("aria-label", "Clue from " + n.name);
+    const text = el("textarea"); text.maxLength = 500; text.value = n.text; text.setAttribute("aria-label", "Note from " + n.name);
     const row = el("div", "row");
     const save = el("button", "btn small", "Save"); save.type = "button";
     const hide = el("button", "btn small", n.hidden ? "Show in card" : "Hide from card"); hide.type = "button";
     const del = el("button", "btn small warn", "Delete"); del.type = "button";
     const done = (p, msg) => p.then(() => loadAdmin(msg)).catch((err) => setStatus("admin-status", err.message, true));
-    save.addEventListener("click", () => done(api("PUT", "/api/notes/" + n.id, { name: name.value, text: text.value }, adminHeaders()), "Saved."));
-    hide.addEventListener("click", () => done(api("PUT", "/api/notes/" + n.id, { hidden: !n.hidden }, adminHeaders()), n.hidden ? "Clue is back in the card." : "Clue hidden."));
+    save.addEventListener("click", () => done(api("PUT", "/api/notes/" + n.id, { name: name.value, text: text.value, kind: kind.value }, adminHeaders()), "Saved."));
+    hide.addEventListener("click", () => done(api("PUT", "/api/notes/" + n.id, { hidden: !n.hidden }, adminHeaders()), n.hidden ? "Note is back in the card." : "Note hidden."));
     del.addEventListener("click", () => {
-      if (del.dataset.armed) return done(api("DELETE", "/api/notes/" + n.id, null, adminHeaders()), "Clue deleted.");
+      if (del.dataset.armed) return done(api("DELETE", "/api/notes/" + n.id, null, adminHeaders()), "Note deleted.");
       del.dataset.armed = "1"; del.textContent = "Tap again to delete";
       setTimeout(() => { delete del.dataset.armed; del.textContent = "Delete"; }, 4000);
     });
     row.append(save, hide, del);
-    box.append(name, text, row);
+    box.append(kindField, name, text, row);
     return box;
   }
 
@@ -369,7 +442,7 @@
       $("set-signing").checked = info.signingOpen;
       $("set-gift").value = info.giftUrl || "";
       const hidden = info.notes.filter((n) => n.hidden).length;
-      $("admin-count").textContent = info.notes.length + " clues" + (hidden ? " (" + hidden + " hidden)" : "") + ". Signing link: " + location.origin + "/sign";
+      $("admin-count").textContent = info.notes.length + (info.notes.length === 1 ? " note" : " notes") + (hidden ? " (" + hidden + " hidden)" : "") + ". Signing link: " + location.origin + "/sign";
       $("admin-notes").replaceChildren(...info.notes.map(adminNoteEl));
       setStatus("admin-status", message || "Unlocked.");
     }).catch((err) => setStatus("admin-status", err.message, true));
@@ -400,9 +473,16 @@
     if (view === "sign") renderSign();
   }
 
-  // Start: restore a saved clue or draft, then load the card's status.
-  const saved = S.mine || store.get("lera-card-draft");
-  if (saved) { $("signer-name").value = saved.name || ""; $("signer-note").value = saved.text || ""; }
+  // A draft tied to this note can contain unsaved edits made after submission.
+  const pending = store.get("lera-card-draft");
+  const saved = pending && pending.noteId === (S.mine?.id || null) ? pending : S.mine || pending;
+  if (saved) {
+    $("signer-name").value = saved.name || "";
+    $("signer-note").value = saved.text || "";
+    if (saved.kind || saved.name || saved.text) {
+      $(saved.kind === "wish" ? "kind-wish" : "kind-memory").checked = true;
+    }
+  }
   $("count").textContent = $("signer-note").value.length + " / 500";
   $("demo-bar").hidden = !DEMO;
   window.addEventListener("hashchange", render);

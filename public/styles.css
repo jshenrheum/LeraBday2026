@@ -204,6 +204,10 @@ button { cursor: pointer; }
 .admin-note { border: 2.5px solid var(--ink); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 8px; background: #fff; }
 .admin-note.is-hidden { opacity: .6; }
 .admin-note textarea { min-height: 84px; resize: vertical; }
+.admin-note select {
+  width: 100%; padding: 10px 12px; font: inherit; color: var(--ink);
+  background: white; border: 2px solid var(--ink); border-radius: 12px;
+}
 
 /* Clue cards */
 .clue { background: var(--cream); color: var(--ink); border: 3px solid var(--shadow); border-radius: 12px; box-shadow: 6px 6px 0 var(--shadow); padding: 16px 18px 14px; display: flex; flex-direction: column; gap: 6px; transform: rotate(-.8deg); }
@@ -317,3 +321,43 @@ button { cursor: pointer; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+.note-kinds { min-inline-size: 0; margin: 0; padding: 0; border: 0; }
+.note-kinds legend { margin-bottom: 9px; padding: 0; font-weight: 700; }
+.note-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: 12px;
+}
+.note-option {
+  --option-ink: #285e52;
+  --option-paper: #e6efdf;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 14px;
+  color: var(--ink);
+  background: #fff9e9;
+  border: 2px solid #bbae94;
+  border-radius: 9px;
+  cursor: pointer;
+}
+.wish-option { --option-ink: #873f4c; --option-paper: #fae6dc; }
+.note-option:has(input:checked) {
+  border-color: var(--option-ink);
+  box-shadow: 0 2px 0 var(--option-ink);
+  background: var(--option-paper);
+}
+.note-option:has(input:focus-visible) { outline: 3px solid var(--option-ink); outline-offset: 3px; }
+.note-option input {
+  flex: none;
+  width: 18px; height: 18px;
+  margin: 3px 0 0;
+  accent-color: var(--option-ink);
+  color-scheme: light;
+}
+.note-option strong { display: block; color: var(--option-ink); line-height: 1.3; }
+.note-option small { display: block; margin-top: 5px; font-size: 14px; line-height: 1.4; }
+#sign-details { display: grid; gap: 16px; }
+#preview-wrap > .label { margin-bottom: 10px; }
+#sign-status:empty { min-height: 0; margin-bottom: -16px; }
