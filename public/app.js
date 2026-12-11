@@ -248,7 +248,7 @@
     if (S.error) { btn.disabled = true; btn.textContent = "Case file unavailable"; hint.textContent = S.error; }
     else if (!S.info) { btn.disabled = true; btn.textContent = "Loading the case"; hint.textContent = ""; }
     else if (S.info.released || S.preview) {
-      btn.disabled = false; btn.textContent = "Start investigating";
+      btn.disabled = false; btn.textContent = "Take the case";
       hint.textContent = S.preview && !S.info.released ? "This is a preview. Lera's link stays locked until the big day." : "";
     } else { btn.disabled = true; btn.textContent = "The case opens soon"; hint.textContent = "Check back when the case opens."; }
   }
