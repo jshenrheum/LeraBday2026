@@ -1,21 +1,22 @@
 # Lera's birthday card
 
 A group birthday e-card for Lera from her CPS family, styled as an original retro cartoon
-mystery called **The Mystery of the Missing CP Solver**. Each signer leaves an anonymous
-clue. Lera flips a card to read the note and taps its magnifying glass to inspect the
-signature. Solving the case takes her to the birthday party, where she discovers
-she was the missing guest. The optional gift appears there.
+mystery called **The Mystery of the Missing CP Solver**. Each signer chooses a memory
+or a happy birthday wish. Lera flips each memory clue and uses its magnifying glass
+to discover who wrote it. Solving the case takes her to her own surprise party, where
+she can read the signed birthday wishes and open the optional gift.
 
 ## The three links
 
 | Link | Who it is for |
 |---|---|
-| `/sign` | CPS members. Write a clue, preview it, save it, edit it later from the same phone. |
+| `/sign` | CPS members. Choose a memory clue or a birthday wish, preview it and edit it later on the same device. |
 | `/` | Lera. Locked ("The case opens soon") until the card is released. |
-| `/admin` | The organizer. Needs the admin key. Edit, hide or delete clues, set the gift link, close signing, release the card. |
+| `/admin` | The organizer. Needs the admin key. Edit or reclassify notes, hide or delete them, set the gift link, close signing and release the card. |
 
-Signers cannot read each other's clues before release. Their preview shows their own clue and
-the rest as sealed.
+Before release, signers can preview their own contribution. Other contributors’ messages
+and names stay sealed. Notes submitted before the two choices were introduced appear
+as memory clues until the signer or organizer changes their type.
 
 ## How it is built
 
@@ -50,6 +51,6 @@ Then open http://localhost:8788 (admin key: `dev-key`).
 ## Safety notes
 
 - Notes are always rendered as plain text, never as HTML.
-- Limits: name 40 characters, clue 500, 5 clues per hour per connection, 300 clues total.
+- Limits: name 40 characters, note 500, 5 notes per hour per connection, 300 notes total.
 - The admin key is never stored in the repo or in the page.
 - All artwork is original. No characters or signature visuals from any show or film.
