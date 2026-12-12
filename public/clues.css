@@ -291,3 +291,37 @@ dialog.clue-zoom {
 }
 .wish-list > :only-child { width: min(100%, 500px); margin-inline: auto; }
 .sealed-wishes { margin-top: 18px; color: var(--mist); text-align: center; }
+
+/* Footprints mark the clue trail, with a generous paper surface for longer notes. */
+.wall .evidence-card.clue {
+  margin-top: 58px;
+  border: 3px solid #342244;
+  border-radius: 47% 47% 40% 40% / 48% 48% 35% 35%;
+  background: #f8e9c9;
+  box-shadow: 4px 5px 0 #e28962, 7px 8px 0 #29203d;
+}
+.wall .evidence-card.clue::before {
+  content: "";
+  position: absolute;
+  width: 17%; height: 44px;
+  top: -54px; left: 41%;
+  border: 3px solid #342244;
+  border-radius: 50%;
+  background: #f8e9c9;
+  box-shadow: -65px 17px 0 -2px #f8e9c9, -65px 17px 0 1px #342244,
+              -23px -1px 0 -2px #f8e9c9, -23px -1px 0 1px #342244,
+              39px 8px 0 -2px #f8e9c9, 39px 8px 0 1px #342244;
+  pointer-events: none;
+}
+.wall .clue-front, .wall .clue-reverse {
+  border-radius: inherit;
+  padding: 36px 28px 30px;
+}
+.wall .clue-front::before { display: none; }
+.wall .clue-front { background: #f8e9c9; }
+.wall .clue-reverse { background: #fff4d8; }
+.wall .evidence-title { font-size: clamp(22px, 3vw, 30px); }
+.card {
+  background: radial-gradient(ellipse at 50% 10%, #6b2a73 0, #33245c 48%, #181a36 100%);
+}
+.greet .board-title { color: #fff1d4; text-shadow: 3px 4px 0 #e16d56, 5px 6px 0 #332044; }

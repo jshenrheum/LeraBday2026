@@ -18,6 +18,7 @@
     error: "",
     opened: false,     // title card has been opened
     preview: false,    // a signer is previewing Lera's view
+    organizerPreview: false,
     solved: false,
     mine: store.get("lera-card-mine"),
     adminKey: "",
@@ -222,6 +223,7 @@
   }
 
   function notesForCard() {
+    if (S.organizerPreview) return S.info.notes;
     const notes = S.info.released ? S.info.notes : [];
     if (!S.preview) return notes;
     const current = draft();
@@ -234,6 +236,7 @@
   }
 
   function otherSealedNotes(kind) {
+    if (S.organizerPreview) return 0;
     if (S.info.released) return 0;
     const total = kind === "wish" ? (S.info.wishCount ?? 0) : (S.info.memoryCount ?? S.info.count);
     const ownKind = S.mine && (S.mine.kind || "memory");
@@ -252,7 +255,7 @@
       $("sealed-wishes").textContent = sealedWishes === 1 ? "One birthday card is sealed until the party."
         : sealedWishes + " birthday cards are sealed until the party.";
     }
-    const gift = S.solved && S.info && S.info.released && /^https:\/\//.test(S.info.giftUrl);
+    const gift = S.solved && S.info && (S.info.released || S.organizerPreview) && /^https:\/\//.test(S.info.giftUrl);
     $("gift").hidden = !gift;
     if (gift) $("gift-link").href = S.info.giftUrl;
     else $("gift-link").removeAttribute("href");
@@ -282,9 +285,9 @@
     const btn = $("open"), hint = $("open-hint");
     if (S.error) { btn.disabled = true; btn.textContent = "Case file unavailable"; hint.textContent = S.error; }
     else if (!S.info) { btn.disabled = true; btn.textContent = "Loading the case"; hint.textContent = ""; }
-    else if (S.info.released || S.preview) {
+    else if (S.info.released || S.preview || S.organizerPreview) {
       btn.disabled = false; btn.textContent = "Take the case";
-      hint.textContent = S.preview && !S.info.released ? "This is a preview. Lera's link stays locked until the big day." : "";
+      hint.textContent = S.organizerPreview || (S.preview && !S.info.released) ? "This is a preview. The card’s release setting is unchanged." : "";
     } else { btn.disabled = true; btn.textContent = "The case opens soon"; hint.textContent = "Check back when the case opens."; }
   }
 
@@ -411,11 +414,41 @@
   });
 
   $("watch").addEventListener("click", () => { signatures.clear(); S.preview = true; S.opened = false; S.solved = false; location.hash = ""; window.scrollTo(0, 0); });
-  $("back").addEventListener("click", () => { location.hash = "sign"; window.scrollTo(0, 0); });
+  $("back").addEventListener("click", () => {
+    if (S.organizerPreview) {
+      S.organizerPreview = false;
+      S.info = null;
+      location.hash = "admin";
+      loadInfo();
+      loadAdmin();
+    } else {
+      location.hash = "sign";
+    }
+    window.scrollTo(0, 0);
+  });
 
   /* ---------- Organizer ---------- */
 
   const adminHeaders = () => ({ "x-admin-key": S.adminKey });
+
+  $("organizer-preview").addEventListener("click", async () => {
+    try {
+      const info = await api("GET", "/api/notes", null, adminHeaders());
+      if (!info.admin) throw new Error("Unlock the organizer page to preview the card.");
+      S.info = { ...info, notes: info.notes.filter(note => !note.hidden) };
+      S.error = "";
+      S.organizerPreview = true;
+      S.preview = false;
+      S.opened = false;
+      S.solved = false;
+      signatures.clear();
+      if (location.hash === "#preview") render();
+      else location.hash = "preview";
+      window.scrollTo(0, 0);
+    } catch (error) {
+      setStatus("admin-status", error.message, true);
+    }
+  });
 
   function csvCell(value) {
     // Keep spreadsheet apps from evaluating a contributor's text as a formula.
@@ -499,8 +532,14 @@
   /* ---------- Routing ---------- */
 
   function render() {
-    const view = location.hash === "#sign" ? "sign" : location.hash === "#admin" ? "admin" : "card";
-    if (view !== "card" || !(S.preview || S.info?.released)) {
+    const privatePreview = location.hash === "#preview" && S.organizerPreview;
+    const view = location.hash === "#sign" ? "sign" : location.hash === "#admin" || (location.hash === "#preview" && !privatePreview) ? "admin" : "card";
+    if (S.organizerPreview && !privatePreview) {
+      S.organizerPreview = false;
+      S.info = null;
+      loadInfo().then(render);
+    }
+    if (view !== "card" || !(S.preview || S.organizerPreview || S.info?.released)) {
       S.preview = false;
       S.opened = false;
       S.solved = false;
@@ -510,7 +549,8 @@
     $("admin").hidden = view !== "admin";
     $("stage").hidden = view !== "card" || S.opened;
     $("card").hidden = !(view === "card" && S.opened);
-    $("back").hidden = !(view === "card" && S.preview);
+    $("back").hidden = !(view === "card" && (S.preview || S.organizerPreview));
+    $("back").textContent = S.organizerPreview ? "Back to organizer" : "Back to signing";
     if (view === "card") { updateStage(); if (S.opened) renderCard(); }
     if (view === "sign") renderSign();
   }
