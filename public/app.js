@@ -431,6 +431,12 @@
 
   const adminHeaders = () => ({ "x-admin-key": S.adminKey });
 
+  // An older cached page can load this script before its new markup arrives.
+  if (!$("organizer-preview")) {
+    const control = button("btn small", "Preview Lera’s card");
+    control.id = "organizer-preview";
+    $("download-notes").insertAdjacentElement("afterend", control);
+  }
   $("organizer-preview").addEventListener("click", async () => {
     try {
       const info = await api("GET", "/api/notes", null, adminHeaders());
