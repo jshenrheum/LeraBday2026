@@ -5,10 +5,17 @@
   "assets": {
     "binding": "ASSETS",
     "directory": "./public",
-    "run_worker_first": ["/config.js", "/api/*"]
+    "run_worker_first": [
+      "/config.js",
+      "/api/*"
+    ]
   },
-  "d1_databases": [{ "binding": "DB" }],
   "previews": {
-    "vars": { "CARD_PREVIEW": "true" }
+    "vars": {
+      "CARD_PREVIEW": "true"
+    }
+  },
+  "vars": {
+    "CARD_PREVIEW": "true"
   }
 }
