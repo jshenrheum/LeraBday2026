@@ -7,6 +7,7 @@
     "directory": "./public",
     "run_worker_first": ["/config.js", "/api/*"]
   },
+  "vars": { "ORGANIZER_PREVIEW_HASH": "bbed76cd81d60c71087b0f431ac37b1c4041911f8449c9c8087244d9f90078c0" },
   "d1_databases": [{ "binding": "DB" }],
   "previews": {
     "vars": { "CARD_PREVIEW": "true" }
