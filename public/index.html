@@ -127,6 +127,20 @@
   </div>
 </section>
 
+<section class="panel-wrap" id="preview-access" hidden>
+  <div class="panel">
+    <h1>Organizer preview</h1>
+    <form id="preview-form" class="row">
+      <div class="field grow">
+        <label for="preview-key">Preview passcode</label>
+        <input id="preview-key" type="password" autocomplete="off" required>
+      </div>
+      <button class="btn" type="submit">Open preview</button>
+    </form>
+    <p class="status" id="preview-status" role="status"></p>
+  </div>
+</section>
+
 <!-- Inside the card -->
 <main class="card" id="card" hidden>
   <header class="greet">
@@ -171,6 +185,6 @@
 <button class="back" id="back" type="button" hidden>Back to signing</button>
 
 <script src="config.js"></script>
-<script src="app.js"></script>
+<script src="app.js?v=organizer-preview"></script>
 </body>
 </html>

@@ -1,11 +1,15 @@
-import { json, db, isAdmin, getSettings, clean, isNoteKind, ipTag, fail, LIMITS } from "../../lib/core.js";
+import { json, db, isAdmin, canPreviewCard, getSettings, clean, isNoteKind, ipTag, fail, LIMITS } from "../../lib/core.js";
 
-// GET /api/notes: card status. Notes are included only after release, or for the admin.
+// GET /api/notes: public card status or authorized notes for the admin or preview.
 export async function onRequestGet({ request, env }) {
   try {
+    const preview = request.headers.has("x-preview-key");
+    if (preview && !await canPreviewCard(request, env)) {
+      return json({ error: "That preview passcode did not work." }, 401);
+    }
     const DB = await db(env);
     const s = await getSettings(DB);
-    const admin = isAdmin(request, env);
+    const admin = !preview && isAdmin(request, env);
     const counts = await DB.prepare(
       "SELECT COUNT(*) AS count, COUNT(CASE WHEN kind = 'memory' THEN 1 END) AS memoryCount, COUNT(CASE WHEN kind = 'wish' THEN 1 END) AS wishCount FROM notes WHERE hidden = 0"
     ).first();
@@ -14,8 +18,9 @@ export async function onRequestGet({ request, env }) {
       out.admin = true;
       out.giftUrl = s.giftUrl;
       out.notes = (await DB.prepare("SELECT id, name, text, kind, hidden, created_at FROM notes ORDER BY created_at").all()).results;
-    } else if (s.released) {
-      out.giftUrl = s.giftUrl;
+    } else if (s.released || preview) {
+      if (preview) out.preview = true;
+      if (s.released && !preview) out.giftUrl = s.giftUrl;
       out.notes = (await DB.prepare("SELECT id, name, text, kind FROM notes WHERE hidden = 0 ORDER BY created_at").all()).results;
     }
     return json(out);
