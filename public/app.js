@@ -310,15 +310,18 @@
     const sealed = otherSealedNotes("memory");
     for (let i = 0; i < Math.min(sealed, 3); i++) displays.push(sealedClue("Sealed until the case opens."));
     if (sealed > 3) displays.push(sealedClue("And " + (sealed - 3) + " more sealed clues."));
-    const flightCount = Math.max(1, Math.ceil(displays.length / 3));
-    for (let index = 0; index < flightCount; index++) {
+    const alcovesPerFlight = 4;
+    const lastClueAtLanding = displays.length % alcovesPerFlight === 1;
+    const flightClueCount = displays.length - Number(lastClueAtLanding);
+    for (let offset = 0; offset < flightClueCount; offset += alcovesPerFlight) {
       const flight = el("div", "gallery-flight");
-      if (index === flightCount - 1) flight.classList.add("gallery-flight--landing");
-      else if (index > 0) flight.classList.add("gallery-flight--continuation");
-      if (displays.length === 0) flight.classList.add("gallery-flight--empty");
-      flight.append(...displays.slice(index * 3, index * 3 + 3));
+      flight.append(...displays.slice(offset, offset + alcovesPerFlight));
       wall.append(flight);
     }
+    const landing = el("div", "gallery-flight gallery-flight--landing");
+    if (!displays.length) landing.classList.add("gallery-flight--empty");
+    if (lastClueAtLanding) landing.append(displays[flightClueCount]);
+    wall.append(landing);
 
     const count = memories.length + sealed;
     $("wall-count").hidden = !count;

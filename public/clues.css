@@ -258,7 +258,7 @@ dialog.clue-zoom {
 .wish-list > :only-child { width: min(100%, 500px); margin-inline: auto; }
 .sealed-wishes { margin-top: 18px; color: var(--mist); text-align: center; }
 
-/* Each painted flight continues the banister around the next bend. */
+/* Two keepsakes share each broad curve of the painted staircase. */
 .card {
   background: radial-gradient(ellipse at 50% 0, #2b3b35 0, #171f1c 37rem, #111715 82rem);
 }
@@ -302,51 +302,52 @@ dialog.clue-zoom {
   padding: 0;
 }
 .gallery-flight {
-  --stair-art: url("art/lantern-stair.webp");
+  --stair-art: url("art/paired-staircase.webp");
+  --flight-join: url("art/paired-staircase-join.webp");
   position: relative;
-  aspect-ratio: 2 / 3.6;
+  aspect-ratio: 724 / 2010;
 }
 .gallery-flight::before {
   content: "";
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: #1b211d var(--stair-art) center bottom / 100% 100% no-repeat;
+  background: #1b211d var(--stair-art) center top / 100% auto no-repeat;
 }
-/* The next handrail and treads are drawn in the same position at each join. */
-.gallery-flight + .gallery-flight { margin-top: -6%; }
-.gallery-flight + .gallery-flight::before {
-  mask-image: linear-gradient(transparent, #000 min(6cqw, 46px));
-}
-.gallery-flight--continuation {
-  --stair-art: url("art/lantern-stair-continuation.webp");
-  aspect-ratio: 2 / 3.348;
-}
-.gallery-flight--landing {
-  --stair-art: url("art/lantern-stair-landing.webp");
-}
-.gallery-flight--empty { aspect-ratio: 2 / 1.45; }
-.gallery-flight--empty::before { background-size: 100% auto; }
-
-.gallery-flight > :nth-child(1) { --alcove-x: 72%; --ledge: 25%; }
-.gallery-flight > :nth-child(2) { --alcove-x: 69%; --ledge: 51%; }
-.gallery-flight > :nth-child(3) { --alcove-x: 22%; --ledge: 92%; }
-.gallery-flight--continuation > :nth-child(1) { --alcove-x: 23%; --ledge: 26%; }
-.gallery-flight--continuation > :nth-child(2) { --alcove-x: 72%; --ledge: 55%; }
-.gallery-flight--continuation > :nth-child(3) { --alcove-x: 23%; --ledge: 92%; }
-.gallery-flight--landing > :nth-child(1) { --alcove-x: 22%; --ledge: 27%; }
-.gallery-flight--landing > :nth-child(2) { --alcove-x: 23%; --ledge: 47%; }
-.gallery-flight--landing > :nth-child(3) { --alcove-x: 23%; --ledge: 67%; }
-.gallery-flight > .clue {
+.gallery-flight + .gallery-flight { margin-top: 10.77cqw; }
+/* The painted join overlaps both flights where the handrails meet. */
+.gallery-flight + .gallery-flight::after {
+  content: "";
   position: absolute;
   z-index: 1;
+  inset: -24.59cqw 0 auto;
+  aspect-ratio: 724 / 288;
+  background: var(--flight-join) center / 100% 100% no-repeat;
+  mask-image: linear-gradient(transparent, #000 7cqw, #000 calc(100% - 7cqw), transparent);
+  pointer-events: none;
+}
+.gallery-flight--landing {
+  --stair-art: url("art/paired-staircase-landing.webp");
+  --flight-join: url("art/paired-staircase-landing-join.webp");
+  aspect-ratio: 2 / 3;
+}
+.gallery-flight--empty { aspect-ratio: 4 / 3; }
+.gallery-flight--empty::before { background-position: center bottom; }
+
+.gallery-flight > :nth-child(1) { --alcove-x: 73%; --ledge: 21.3%; }
+.gallery-flight > :nth-child(2) { --alcove-x: 76%; --ledge: 40.9%; }
+.gallery-flight > :nth-child(3) { --alcove-x: 26%; --ledge: 72.8%; }
+.gallery-flight > :nth-child(4) { --alcove-x: 24.5%; --ledge: 93.3%; }
+.gallery-flight--landing > :first-child { --alcove-x: 72%; --ledge: 49.7%; }
+.gallery-flight > .clue {
+  position: absolute;
+  z-index: 2;
   top: var(--ledge);
   left: var(--alcove-x);
-  width: 35%;
+  width: 37%;
   translate: -50% -100%;
   margin: 0;
 }
-.gallery-flight--landing > .clue { width: 30%; }
 .gallery-flight .evidence-card.clue {
   position: absolute;
   border: 0;
@@ -405,9 +406,6 @@ dialog.clue-zoom {
   background-color: transparent;
   filter: drop-shadow(1px 4px 4px #110a07a6);
 }
-.gallery-flight--landing .keepsake-art {
-  width: min(84%, max(44px, calc(30cqw - 3.2rem)));
-}
 .gallery-flight :is(.keepsake-letter, .keepsake-postcard, .keepsake-photo) .keepsake-art {
   margin-bottom: -11%;
 }
@@ -456,10 +454,11 @@ dialog.alcove-note {
 
 .gallery-landing {
   position: absolute;
-  z-index: 2;
-  inset: auto 0 clamp(32px, 14vw, 110px);
-  bottom: clamp(32px, 14cqw, 110px);
-  padding: 0 8px;
+  z-index: 3;
+  inset: auto 0 clamp(16px, 4.5cqw, 34px);
+  display: flex;
+  justify-content: flex-end;
+  padding: 0 clamp(16px, 7cqw, 54px);
   pointer-events: none;
 }
 .gallery-landing .case-action { pointer-events: auto; }
@@ -467,5 +466,7 @@ dialog.alcove-note {
   border: 3px double #8e5c31;
   background: #f7db9e;
   color: #3b2618;
+  font-size: clamp(1rem, 3.8cqw, 1.25rem);
+  padding: 8px 16px;
   box-shadow: 0 4px 0 #976a3f, 0 0 24px #f5b65d52;
 }
