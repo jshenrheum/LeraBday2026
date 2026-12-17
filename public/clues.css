@@ -266,6 +266,26 @@ dialog.clue-zoom {
   color: #fff0d0;
   text-shadow: 2px 3px 0 #8b5a37;
 }
+.gallery-heading-meta {
+  grid-area: label;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+}
+.gallery-heading-meta .wall-count {
+  display: inline-block;
+  margin: 0;
+  padding: 3px 10px;
+  border: 1px solid #c5995d;
+  border-radius: 999px;
+  background: #362d22;
+  color: #ffe2a6;
+  font-size: .82rem;
+  white-space: nowrap;
+}
+.gallery-heading-meta .wall-count::before,
+.gallery-heading-meta .wall-count::after { content: none; }
 
 .gallery-descent {
   position: relative;
@@ -284,28 +304,29 @@ dialog.clue-zoom {
 .gallery-flight {
   --stair-art: url("art/lantern-stair.webp");
   position: relative;
-  aspect-ratio: 2 / 3;
+  aspect-ratio: 2 / 3.6;
 }
 .gallery-flight::before {
   content: "";
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: #1b211d var(--stair-art) center bottom / 100% auto no-repeat;
+  background: #1b211d var(--stair-art) center bottom / 100% 100% no-repeat;
 }
 /* The next handrail and treads are drawn in the same position at each join. */
-.gallery-flight + .gallery-flight { margin-top: -5%; }
+.gallery-flight + .gallery-flight { margin-top: -6%; }
 .gallery-flight + .gallery-flight::before {
-  mask-image: linear-gradient(transparent, #000 min(5cqw, 38px));
+  mask-image: linear-gradient(transparent, #000 min(6cqw, 46px));
 }
 .gallery-flight--continuation {
   --stair-art: url("art/lantern-stair-continuation.webp");
-  aspect-ratio: 2 / 2.79;
+  aspect-ratio: 2 / 3.348;
 }
 .gallery-flight--landing {
   --stair-art: url("art/lantern-stair-landing.webp");
 }
 .gallery-flight--empty { aspect-ratio: 2 / 1.45; }
+.gallery-flight--empty::before { background-size: 100% auto; }
 
 .gallery-flight > :nth-child(1) { --alcove-x: 72%; --ledge: 25%; }
 .gallery-flight > :nth-child(2) { --alcove-x: 69%; --ledge: 51%; }
@@ -334,6 +355,7 @@ dialog.clue-zoom {
   box-shadow: none;
 }
 .gallery-flight .clue-front {
+  position: relative;
   display: grid;
   grid-template: auto auto / minmax(0, 1fr);
   justify-items: center;
@@ -346,6 +368,32 @@ dialog.clue-zoom {
 .gallery-flight .clue-front::before,
 .gallery-flight .clue-front .clue-meta,
 .gallery-flight .clue-front .flip-hint { display: none; }
+
+.keepsake-cue {
+  position: absolute;
+  bottom: calc(100% + 7px);
+  left: 50%;
+  translate: -50% 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 8px;
+  border: 1px solid #a36f3e;
+  border-radius: 6px;
+  background: #ffedb4;
+  color: #312114;
+  box-shadow: 0 2px 4px #170d08b3;
+  font: 700 clamp(.72rem, 2.5vw, .88rem)/1.2 var(--body);
+  white-space: nowrap;
+}
+.keepsake-cue::before {
+  content: "";
+  width: 12px;
+  height: 15px;
+  background: currentColor;
+  clip-path: polygon(5% 0, 98% 63%, 65% 70%, 80% 94%, 60% 100%, 45% 76%, 18% 98%);
+  rotate: 180deg;
+}
 
 .gallery-flight .keepsake-art {
   grid-column: 1;

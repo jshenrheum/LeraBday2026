@@ -185,6 +185,11 @@
     back.append(heading, message, inspect);
 
     if (inAlcove) {
+      const cue = number === 1 ? el("span", "keepsake-cue", "Click here") : null;
+      if (cue) {
+        cue.setAttribute("aria-hidden", "true");
+        front.append(cue);
+      }
       const dialog = el("dialog", "clue-zoom alcove-note");
       dialog.setAttribute("aria-label", place);
       front.setAttribute("aria-haspopup", "dialog");
@@ -196,6 +201,7 @@
       dialog.addEventListener("close", () => front.focus({ preventScroll: true }));
       front.addEventListener("click", () => {
         dialog.showModal();
+        cue?.remove();
         message.focus({ preventScroll: true });
       });
       fold.addEventListener("click", () => dialog.close());
@@ -316,9 +322,9 @@
 
     const count = memories.length + sealed;
     $("wall-count").hidden = !count;
-    $("wall-count").textContent = count + (count === 1 ? " memory clue" : " memory clues");
+    $("wall-count").textContent = count + (count === 1 ? " clue" : " clues");
     $("clue-title").textContent = count ? "The lantern passage" : "The last door";
-    $("wall-intro").textContent = count ? "Follow the staircase down. Open a keepsake, then use Chester’s magnifying glass to see who left it."
+    $("wall-intro").textContent = count ? "Follow the staircase down. Click on a keepsake, then use Chester’s magnifying glass to see who left it."
       : "You hear familiar voices behind the door. Someone whispers, “She’s here!”";
     $("solve").textContent = count ? "Solve the mystery" : "Open the door";
     updateVerdict();

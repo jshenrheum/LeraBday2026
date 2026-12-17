@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Lilita+One&family=Patrick+Hand&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="clues.css?v=continuous-stair">
+<link rel="stylesheet" href="clues.css?v=keepsake-cue">
 </head>
 <body>
 
@@ -144,7 +144,10 @@
 <!-- Inside the card -->
 <main class="card" id="card" hidden>
   <header class="greet">
-    <p class="eyebrow">CPS Case Files</p>
+    <div class="gallery-heading-meta">
+      <p class="eyebrow">CPS Case Files</p>
+      <p class="wall-count" id="wall-count" hidden></p>
+    </div>
     <h1 class="board-title" id="clue-title" tabindex="-1">The lantern passage</h1>
     <figure class="witness-photo">
       <img src="art/chester-asleep.webp" width="512" height="683" alt="Chester asleep on his back, paws curled and cheek against the wood, with three Z’s floating above his head.">
@@ -152,7 +155,6 @@
     </figure>
     <p class="wall-intro" id="wall-intro"></p>
   </header>
-  <p class="wall-count" id="wall-count"></p>
   <div class="gallery-descent">
     <div class="wall gallery-wall" id="wall"></div>
     <div class="solve gallery-landing">
@@ -187,6 +189,6 @@
 <button class="back" id="back" type="button" hidden>Back to signing</button>
 
 <script src="config.js"></script>
-<script src="app.js?v=continuous-stair"></script>
+<script src="app.js?v=keepsake-cue"></script>
 </body>
 </html>
