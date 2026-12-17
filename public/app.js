@@ -326,7 +326,7 @@
     const count = memories.length + sealed;
     $("wall-count").hidden = !count;
     $("wall-count").textContent = count + (count === 1 ? " clue" : " clues");
-    $("clue-title").textContent = count ? "The lantern passage" : "The last door";
+    $("clue-title").textContent = count ? "The staircase" : "The last door";
     $("wall-intro").textContent = count ? "Follow the staircase down. Click on a keepsake, then use Chester’s magnifying glass to see who left it."
       : "You hear familiar voices behind the door. Someone whispers, “She’s here!”";
     $("solve").textContent = count ? "Solve the mystery" : "Open the door";
