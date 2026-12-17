@@ -14,6 +14,11 @@ export async function onRequestPut({ request, env }) {
       if (url && !/^https:\/\/[^\s]+$/.test(url)) return json({ error: "The gift link must start with https://" }, 400);
       set.push(["giftUrl", url.slice(0, 2000)]);
     }
+    if (body.videoUrl !== undefined) {
+      const url = String(body.videoUrl).trim();
+      if (url && !/^https:\/\/[^\s]+$/.test(url)) return json({ error: "The video link must start with https://" }, 400);
+      set.push(["videoUrl", url.slice(0, 2000)]);
+    }
     for (const [k, v] of set) {
       await DB.prepare("INSERT INTO settings (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value").bind(k, v).run();
     }
