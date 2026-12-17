@@ -357,6 +357,9 @@ dialog.clue-zoom {
   background-color: transparent;
   filter: drop-shadow(1px 4px 4px #110a07a6);
 }
+.gallery-flight--landing .keepsake-art {
+  width: min(84%, max(44px, calc(30cqw - 3.2rem)));
+}
 .gallery-flight :is(.keepsake-letter, .keepsake-postcard, .keepsake-photo) .keepsake-art {
   margin-bottom: -11%;
 }
