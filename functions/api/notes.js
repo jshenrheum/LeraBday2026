@@ -1,5 +1,8 @@
 import { json, db, isAdmin, canPreviewCard, getSettings, clean, isNoteKind, ipTag, fail, LIMITS } from "../../lib/core.js";
 
+// Swap these two memories on the keepsake trail.
+const clueSwap = ["4865e190-9e0b-4af0-9da9-fd145d875578", "590cbad2-3849-44e9-8094-cefdfdff673a"];
+
 // GET /api/notes: public card status or authorized notes for the admin or preview.
 export async function onRequestGet({ request, env }) {
   try {
@@ -22,6 +25,12 @@ export async function onRequestGet({ request, env }) {
       if (preview) out.preview = true;
       if (s.released && !preview) out.giftUrl = s.giftUrl;
       out.notes = (await DB.prepare("SELECT id, name, text, kind FROM notes WHERE hidden = 0 ORDER BY created_at").all()).results;
+    }
+    const [firstClue, middleClue] = clueSwap.map((id) =>
+      out.notes.findIndex((note) => note.id === id && note.kind === "memory" && !note.hidden)
+    );
+    if (firstClue >= 0 && middleClue >= 0) {
+      [out.notes[firstClue], out.notes[middleClue]] = [out.notes[middleClue], out.notes[firstClue]];
     }
     return json(out);
   } catch (e) {
