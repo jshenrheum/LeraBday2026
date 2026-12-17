@@ -510,6 +510,7 @@
     $("wall").replaceChildren();
     $("wish-list").replaceChildren();
     $("gift-link").removeAttribute("href");
+    $("birthday-video-link").removeAttribute("href");
     updateCredits();
   }
 
@@ -610,7 +611,7 @@
     return api("GET", "/api/notes", null, adminHeaders()).then((info) => {
       if (!info.admin) { $("admin-body").hidden = true; setStatus("admin-status", "That key did not work.", true); return; }
       // The card and signer preview use only the public portion of the organizer response.
-      S.info = { ...info, notes: info.released ? info.notes.filter((note) => !note.hidden) : [], giftUrl: info.released ? info.giftUrl : "" };
+      S.info = { ...info, notes: info.released ? info.notes.filter((note) => !note.hidden) : [], giftUrl: info.released ? info.giftUrl : "", videoUrl: info.released ? info.videoUrl : "" };
       $("admin-body").hidden = false;
       $("set-released").checked = info.released;
       $("set-signing").checked = info.signingOpen;
