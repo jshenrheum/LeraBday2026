@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Lilita+One&family=Patrick+Hand&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="clues.css">
+<link rel="stylesheet" href="clues.css?v=portrait-gallery">
 </head>
 <body>
 
@@ -145,7 +145,7 @@
 <main class="card" id="card" hidden>
   <header class="greet">
     <p class="eyebrow">CPS Case Files</p>
-    <h1 class="board-title" id="clue-title" tabindex="-1">The witness notes</h1>
+    <h1 class="board-title" id="clue-title" tabindex="-1">The portrait gallery</h1>
     <figure class="witness-photo">
       <img src="art/chester-asleep.webp" width="512" height="683" alt="Chester asleep on his back, paws curled and cheek against the wood, with three Z’s floating above his head.">
       <figcaption>Detective Chester<br>Off duty</figcaption>
@@ -153,9 +153,12 @@
     <p class="wall-intro" id="wall-intro"></p>
   </header>
   <p class="wall-count" id="wall-count"></p>
-  <div class="wall" id="wall"></div>
-  <div class="solve">
-    <button class="btn big case-action" id="solve" type="button">Solve the mystery</button>
+  <div class="gallery-descent">
+    <div class="gallery-stairs" aria-hidden="true"></div>
+    <div class="wall gallery-wall" id="wall"></div>
+    <div class="solve gallery-landing">
+      <button class="btn big case-action" id="solve" type="button">Solve the mystery</button>
+    </div>
   </div>
   <section class="verdict" id="verdict" aria-labelledby="party-heading" tabindex="-1" hidden>
     <div class="party-picture">
@@ -185,6 +188,6 @@
 <button class="back" id="back" type="button" hidden>Back to signing</button>
 
 <script src="config.js"></script>
-<script src="app.js?v=organizer-preview"></script>
+<script src="app.js?v=portrait-gallery"></script>
 </body>
 </html>
