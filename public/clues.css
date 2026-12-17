@@ -371,7 +371,7 @@ dialog.clue-zoom {
 
 .keepsake-cue {
   position: absolute;
-  top: calc(100% + 9px);
+  bottom: calc(100% + 7px);
   left: 50%;
   translate: -50% 0;
   display: inline-flex;
@@ -392,6 +392,7 @@ dialog.clue-zoom {
   height: 15px;
   background: currentColor;
   clip-path: polygon(5% 0, 98% 63%, 65% 70%, 80% 94%, 60% 100%, 45% 76%, 18% 98%);
+  rotate: 180deg;
 }
 
 .gallery-flight .keepsake-art {
