@@ -258,7 +258,6 @@ dialog.clue-zoom {
 .wish-list > :only-child { width: min(100%, 500px); margin-inline: auto; }
 .sealed-wishes { margin-top: 18px; color: var(--mist); text-align: center; }
 
-/* Each painted flight continues the banister around the next bend. */
 .card {
   background: radial-gradient(ellipse at 50% 0, #2b3b35 0, #171f1c 37rem, #111715 82rem);
 }
@@ -288,9 +287,6 @@ dialog.clue-zoom {
 .gallery-heading-meta .wall-count::after { content: none; }
 
 .gallery-descent {
-  /* The artwork shares 76 of 768 source pixels at each join, stretched 20%. */
-  --flight-overlap: 11.875cqw;
-  position: relative;
   container-type: inline-size;
   width: min(100%, 760px);
   margin-inline: auto;
@@ -304,50 +300,27 @@ dialog.clue-zoom {
   padding: 0;
 }
 .gallery-flight {
-  --stair-art: url("art/lantern-stair.webp?v=connected-turn");
+  --stair-art: url("art/sweeping-stair-flight.webp");
   position: relative;
-  aspect-ratio: 2 / 3.6;
+  aspect-ratio: 16 / 35;
+  background: var(--stair-art) center / 100% 100% no-repeat;
 }
-.gallery-flight::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: #1b211d var(--stair-art) center bottom / 100% 100% no-repeat;
+.gallery-flight:nth-child(even) {
+  --stair-art: url("art/sweeping-stair-return.webp");
 }
-/* Blend the shared section while the rail and treads are still aligned. */
-.gallery-flight + .gallery-flight { margin-top: calc(-1 * var(--flight-overlap)); }
-.gallery-flight + .gallery-flight::before {
-  mask-image: linear-gradient(transparent, #000 var(--flight-overlap));
-}
-.gallery-flight--continuation {
-  --stair-art: url("art/lantern-stair-continuation.webp?v=connected-turn");
-}
-.gallery-flight--landing {
-  --stair-art: url("art/lantern-stair-landing.webp?v=connected-turn");
-}
-.gallery-flight--empty { aspect-ratio: 2 / 1.45; }
-.gallery-flight--empty::before { background-size: 100% auto; }
+.gallery-flight--empty { display: none; }
 
-.gallery-flight > :nth-child(1) { --alcove-x: 72%; --ledge: 25%; }
-.gallery-flight > :nth-child(2) { --alcove-x: 69%; --ledge: 51%; }
-.gallery-flight > :nth-child(3) { --alcove-x: 22%; --ledge: 92%; }
-.gallery-flight--continuation > :nth-child(1) { --alcove-x: 23%; --ledge: 28%; }
-.gallery-flight--continuation > :nth-child(2) { --alcove-x: 72%; --ledge: 56%; }
-.gallery-flight--continuation > :nth-child(3) { --alcove-x: 23%; --ledge: 92%; }
-.gallery-flight--landing > :nth-child(1) { --alcove-x: 22%; --ledge: 27%; }
-.gallery-flight--landing > :nth-child(2) { --alcove-x: 23%; --ledge: 47%; }
-.gallery-flight--landing > :nth-child(3) { --alcove-x: 23%; --ledge: 67%; }
+/* Each alcove sits one third of a flight below the previous one. */
+.gallery-flight > :nth-child(2) { --alcove-x: 20%; --ledge: 57.333333%; }
+.gallery-flight > :nth-child(3) { --alcove-x: 20%; --ledge: 90.666667%; }
 .gallery-flight > .clue {
   position: absolute;
-  z-index: 1;
-  top: var(--ledge);
-  left: var(--alcove-x);
-  width: 35%;
+  top: var(--ledge, 24%);
+  left: var(--alcove-x, 21%);
+  width: 33%;
   translate: -50% -100%;
   margin: 0;
 }
-.gallery-flight--landing > .clue { width: 30%; }
 .gallery-flight .evidence-card.clue {
   position: absolute;
   border: 0;
@@ -399,15 +372,12 @@ dialog.clue-zoom {
 .gallery-flight .keepsake-art {
   grid-column: 1;
   grid-row: 1;
-  width: 84%;
+  width: min(82%, 170px);
   margin-bottom: -3%;
   border: 0;
   border-radius: 0;
   background-color: transparent;
   filter: drop-shadow(1px 4px 4px #110a07a6);
-}
-.gallery-flight--landing .keepsake-art {
-  width: min(84%, max(44px, calc(30cqw - 3.2rem)));
 }
 .gallery-flight :is(.keepsake-letter, .keepsake-postcard, .keepsake-photo) .keepsake-art {
   margin-bottom: -11%;
@@ -456,14 +426,13 @@ dialog.alcove-note {
 }
 
 .gallery-landing {
-  position: absolute;
-  z-index: 2;
-  inset: auto 0 clamp(32px, 14vw, 110px);
-  bottom: clamp(32px, 14cqw, 110px);
-  padding: 0 8px;
-  pointer-events: none;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  aspect-ratio: 96 / 79;
+  padding: 0 8px clamp(16px, 6cqw, 46px);
+  background: url("art/sweeping-stair-door.webp") center / 100% 100% no-repeat;
 }
-.gallery-landing .case-action { pointer-events: auto; }
 .gallery-landing .case-action {
   border: 3px double #8e5c31;
   background: #f7db9e;
