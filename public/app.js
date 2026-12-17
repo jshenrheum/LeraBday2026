@@ -296,6 +296,10 @@
     }
     const info = S.organizerPreview?.info || S.info;
     const gift = S.solved && info && (info.released || S.organizerPreview) && /^https:\/\//.test(info.giftUrl);
+    const video = S.solved && info && (info.released || S.organizerPreview) && /^https:\/\//.test(info.videoUrl || "");
+    $("birthday-video").hidden = !video;
+    if (video) $("birthday-video-link").href = info.videoUrl;
+    else $("birthday-video-link").removeAttribute("href");
     $("gift").hidden = !gift;
     if (gift) $("gift-link").href = info.giftUrl;
     else $("gift-link").removeAttribute("href");
@@ -506,6 +510,7 @@
     $("wall").replaceChildren();
     $("wish-list").replaceChildren();
     $("gift-link").removeAttribute("href");
+    $("birthday-video-link").removeAttribute("href");
     updateCredits();
   }
 
@@ -606,11 +611,12 @@
     return api("GET", "/api/notes", null, adminHeaders()).then((info) => {
       if (!info.admin) { $("admin-body").hidden = true; setStatus("admin-status", "That key did not work.", true); return; }
       // The card and signer preview use only the public portion of the organizer response.
-      S.info = { ...info, notes: info.released ? info.notes.filter((note) => !note.hidden) : [], giftUrl: info.released ? info.giftUrl : "" };
+      S.info = { ...info, notes: info.released ? info.notes.filter((note) => !note.hidden) : [], giftUrl: info.released ? info.giftUrl : "", videoUrl: info.released ? info.videoUrl : "" };
       $("admin-body").hidden = false;
       $("set-released").checked = info.released;
       $("set-signing").checked = info.signingOpen;
       $("set-gift").value = info.giftUrl || "";
+      $("set-video").value = info.videoUrl || "";
       const hidden = info.notes.filter((n) => n.hidden).length;
       $("admin-count").textContent = info.notes.length + (info.notes.length === 1 ? " note" : " notes") + (hidden ? " (" + hidden + " hidden)" : "") + ". Signing link: " + location.origin + "/sign";
       $("admin-notes").replaceChildren(...info.notes.map(adminNoteEl));
@@ -620,7 +626,7 @@
 
   $("key-form").addEventListener("submit", (e) => { e.preventDefault(); S.adminKey = $("admin-key").value.trim(); if (S.adminKey) loadAdmin(); });
   $("save-settings").addEventListener("click", () => {
-    api("PUT", "/api/settings", { released: $("set-released").checked, signingOpen: $("set-signing").checked, giftUrl: $("set-gift").value.trim() }, adminHeaders())
+    api("PUT", "/api/settings", { released: $("set-released").checked, signingOpen: $("set-signing").checked, giftUrl: $("set-gift").value.trim(), videoUrl: $("set-video").value.trim() }, adminHeaders())
       .then(() => loadAdmin("Settings saved.")).catch((err) => setStatus("admin-status", err.message, true));
   });
 

@@ -117,6 +117,7 @@
         <label class="check"><input id="set-released" type="checkbox"> Card is released (Lera can open it)</label>
         <label class="check"><input id="set-signing" type="checkbox"> Signing is open</label>
         <div class="field"><label for="set-gift">Gift link (https://...), shown after the reveal</label><input id="set-gift" type="url" placeholder="Leave empty for no gift"></div>
+        <div class="field"><label for="set-video">Birthday video link (https://...), shown after the reveal</label><input id="set-video" type="url" placeholder="Leave empty for no video"></div>
         <button class="btn" id="save-settings" type="button">Save settings</button>
       </div>
       <p class="admin-count" id="admin-count"></p>
@@ -170,6 +171,10 @@
       <h2 id="party-heading">Surprise, Lera!</h2>
       <p class="party-story">The missing CP Solver was <strong>you</strong>. We saved you a seat at your own birthday party.</p>
       <p class="party-wish">Happy birthday, with love from your CPS family.</p>
+      <div class="gift" id="birthday-video" hidden>
+        <p>A special case file, just for you.</p>
+        <a class="btn" id="birthday-video-link" target="_blank" rel="noopener noreferrer">Watch The Case of Lera</a>
+      </div>
       <div class="credits" hidden>
         <p class="label light">Signatures you uncovered</p>
         <p id="credits"></p>
@@ -189,6 +194,6 @@
 <button class="back" id="back" type="button" hidden>Back to signing</button>
 
 <script src="config.js"></script>
-<script src="app.js?v=staircase-title"></script>
+<script src="app.js?v=birthday-video"></script>
 </body>
 </html>
