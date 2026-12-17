@@ -16,13 +16,15 @@ export async function onRequestGet({ request, env }) {
     const counts = await DB.prepare(
       "SELECT COUNT(*) AS count, COUNT(CASE WHEN kind = 'memory' THEN 1 END) AS memoryCount, COUNT(CASE WHEN kind = 'wish' THEN 1 END) AS wishCount FROM notes WHERE hidden = 0"
     ).first();
-    const out = { released: s.released, signingOpen: s.signingOpen, ...counts, notes: [], giftUrl: "" };
+    const out = { released: s.released, signingOpen: s.signingOpen, ...counts, notes: [], giftUrl: "", videoUrl: "" };
     if (admin) {
       out.admin = true;
       out.giftUrl = s.giftUrl;
+      out.videoUrl = s.videoUrl;
       out.notes = (await DB.prepare("SELECT id, name, text, kind, hidden, created_at FROM notes ORDER BY created_at").all()).results;
     } else if (s.released || preview) {
       if (preview) out.preview = true;
+      out.videoUrl = s.videoUrl;
       if (s.released && !preview) out.giftUrl = s.giftUrl;
       out.notes = (await DB.prepare("SELECT id, name, text, kind FROM notes WHERE hidden = 0 ORDER BY created_at").all()).results;
     }
