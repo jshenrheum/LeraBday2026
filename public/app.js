@@ -81,13 +81,13 @@
   /* ---------- Clue cards ---------- */
 
   const evidence = [
+    { art: "watch", place: "The pocket watch" },
+    { art: "letter", place: "The sealed letter" },
+    { art: "matchbook", place: "The matchbook" },
     { art: "photo", place: "The old photograph" },
     { art: "locket", place: "The silver locket" },
     { art: "postcard", place: "The postcard" },
-    { art: "watch", place: "The pocket watch" },
     { art: "violet", place: "The pressed violet" },
-    { art: "ticket", place: "The theater ticket" },
-    { art: "letter", place: "The sealed letter" },
     { art: "moon", place: "The moon sketch" },
     { art: "music-box", place: "The music box" },
   ];
@@ -102,6 +102,14 @@
   function updateCredits() {
     $("credits").textContent = Array.from(signatures).join("  ·  ");
     $("credits").parentElement.hidden = signatures.size === 0;
+  }
+
+  function closeFromBackdrop(event) {
+    const dialog = event.currentTarget;
+    if (event.target !== dialog) return;
+    const bounds = dialog.getBoundingClientRect();
+    if (event.clientX < bounds.left || event.clientX > bounds.right ||
+        event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
   }
 
   function inspectSignature(note, clueLabel, opener) {
@@ -124,12 +132,7 @@
       dialog.remove();
       if (opener.isConnected) opener.focus({ preventScroll: true });
     }, { once: true });
-    dialog.addEventListener("click", (event) => {
-      if (event.target !== dialog) return;
-      const bounds = dialog.getBoundingClientRect();
-      if (event.clientX < bounds.left || event.clientX > bounds.right ||
-          event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
-    });
+    dialog.addEventListener("click", closeFromBackdrop);
     dialog.showModal();
     if (note.name && $("wall").contains(opener)) {
       signatures.add(note.name);
@@ -137,14 +140,14 @@
     }
   }
 
-  function clueEl(note, number, flipped = false) {
+  function clueEl(note, number, flipped = false, inAlcove = false) {
     const index = typeof number === "number" ? (number - 1) % evidence.length : 0;
     const { art, place } = evidence[index];
     const label = "Clue " + String(number).padStart(2, "0");
     const card = el("article", "clue evidence-card keepsake-" + art);
     const front = button("clue-front");
     front.hidden = flipped;
-    front.setAttribute("aria-label", "Flip " + label.toLowerCase() + " — " + place);
+    front.setAttribute("aria-label", (inAlcove ? "Open " : "Flip ") + label.toLowerCase() + " — " + place);
     const keepsake = el("span", "keepsake-art");
     keepsake.setAttribute("aria-hidden", "true");
     const title = el("span", "evidence-title", place);
@@ -174,6 +177,26 @@
       inspectLabel.textContent = "View signature again";
     });
     back.append(heading, message, inspect);
+
+    if (inAlcove) {
+      const dialog = el("dialog", "clue-zoom alcove-note");
+      dialog.setAttribute("aria-label", place);
+      front.setAttribute("aria-haspopup", "dialog");
+      fold.textContent = "Close";
+      fold.setAttribute("aria-label", "Close " + label.toLowerCase());
+      back.hidden = false;
+      dialog.append(back);
+      dialog.addEventListener("click", closeFromBackdrop);
+      dialog.addEventListener("close", () => front.focus({ preventScroll: true }));
+      front.addEventListener("click", () => {
+        dialog.showModal();
+        message.focus({ preventScroll: true });
+      });
+      fold.addEventListener("click", () => dialog.close());
+      card.append(front, dialog);
+      return card;
+    }
+
     card.append(front, back);
 
     let turning = false;
@@ -271,15 +294,20 @@
     const wall = $("wall");
     wall.replaceChildren();
     const memories = notesForCard().filter((note) => note.kind !== "wish");
-    memories.forEach((note, index) => wall.append(clueEl(note, index + 1)));
+    const displays = memories.map((note, index) => clueEl(note, index + 1, false, true));
     const sealed = otherSealedNotes("memory");
-    for (let i = 0; i < Math.min(sealed, 3); i++) wall.append(sealedClue("Sealed until the case opens."));
-    if (sealed > 3) wall.append(sealedClue("And " + (sealed - 3) + " more sealed clues."));
+    for (let i = 0; i < Math.min(sealed, 3); i++) displays.push(sealedClue("Sealed until the case opens."));
+    if (sealed > 3) displays.push(sealedClue("And " + (sealed - 3) + " more sealed clues."));
+    for (let i = 0; i < displays.length; i += 3) {
+      const flight = el("div", "gallery-flight");
+      flight.append(...displays.slice(i, i + 3));
+      wall.append(flight);
+    }
 
     const count = memories.length + sealed;
     $("wall-count").hidden = !count;
     $("wall-count").textContent = count + (count === 1 ? " memory clue" : " memory clues");
-    $("clue-title").textContent = count ? "The portrait gallery" : "The last door";
+    $("clue-title").textContent = count ? "The lantern passage" : "The last door";
     $("wall-intro").textContent = count ? "Follow the staircase down. Open a keepsake, then use Chester’s magnifying glass to see who left it."
       : "You hear familiar voices behind the door. Someone whispers, “She’s here!”";
     $("solve").textContent = count ? "Solve the mystery" : "Open the door";
@@ -455,7 +483,7 @@
     S.opened = false;
     S.solved = false;
     signatures.clear();
-    document.querySelector(".clue-zoom[open]")?.close();
+    document.querySelectorAll(".clue-zoom[open]").forEach(dialog => dialog.close());
     $("wall").replaceChildren();
     $("wish-list").replaceChildren();
     $("gift-link").removeAttribute("href");
