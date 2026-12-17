@@ -40,6 +40,12 @@
       { id: "e2", kind: "memory", name: "The Case Presenter", text: "I lost my place halfway through presenting. You smiled and said, “Take your time. We want to hear what you think.” I still remember that." },
       { id: "e3", kind: "memory", name: "A First-Time Solver", text: "At my first VMR, yours was the first hello in the chat. Saving you a seat this time felt only fair." },
       { id: "e4", kind: "wish", name: "A CPS friend", text: "Happy birthday, Lera! I hope someone saves you the corner piece of cake." },
+      { id: "e5", kind: "memory", name: "A Lantern Keeper", text: "We brought two flashlights for a moonlit walk. Neither worked, but there were fireflies the whole way." },
+      { id: "e6", kind: "memory", name: "A Fellow Puzzler", text: "You found the missing puzzle piece in the lid. We had already spent an hour looking under the table." },
+      { id: "e7", kind: "memory", name: "A Postcard Collector", text: "When the rain started, we ducked into a bookshop and traded recommendations until it closed." },
+      { id: "e8", kind: "memory", name: "A Garden Visitor", text: "We went looking for a shortcut and found a whole courtyard of violets instead." },
+      { id: "e9", kind: "memory", name: "A Night Owl", text: "The late train gave us just enough time to watch the moon rise over the station." },
+      { id: "e10", kind: "memory", name: "A Party Guest", text: "Someone asked for background music. By the last song, we were all singing." },
     ],
   };
 
@@ -298,9 +304,13 @@
     const sealed = otherSealedNotes("memory");
     for (let i = 0; i < Math.min(sealed, 3); i++) displays.push(sealedClue("Sealed until the case opens."));
     if (sealed > 3) displays.push(sealedClue("And " + (sealed - 3) + " more sealed clues."));
-    for (let i = 0; i < displays.length; i += 3) {
+    const flightCount = Math.max(1, Math.ceil(displays.length / 3));
+    for (let index = 0; index < flightCount; index++) {
       const flight = el("div", "gallery-flight");
-      flight.append(...displays.slice(i, i + 3));
+      if (index === flightCount - 1) flight.classList.add("gallery-flight--landing");
+      else if (index > 0) flight.classList.add("gallery-flight--continuation");
+      if (displays.length === 0) flight.classList.add("gallery-flight--empty");
+      flight.append(...displays.slice(index * 3, index * 3 + 3));
       wall.append(flight);
     }
 

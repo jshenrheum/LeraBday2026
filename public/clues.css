@@ -268,6 +268,8 @@ dialog.clue-zoom {
 }
 
 .gallery-descent {
+  position: relative;
+  container-type: inline-size;
   width: min(100%, 760px);
   margin-inline: auto;
   background: #1b211d;
@@ -280,6 +282,7 @@ dialog.clue-zoom {
   padding: 0;
 }
 .gallery-flight {
+  --stair-art: url("art/lantern-stair.webp");
   position: relative;
   aspect-ratio: 2 / 3;
 }
@@ -288,17 +291,31 @@ dialog.clue-zoom {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: #1b211d url("art/lantern-stair.webp") center / 100% 100% no-repeat;
+  background: #1b211d var(--stair-art) center bottom / 100% auto no-repeat;
 }
-.gallery-flight + .gallery-flight { margin-top: -11%; }
+/* The next handrail and treads are drawn in the same position at each join. */
+.gallery-flight + .gallery-flight { margin-top: -5%; }
 .gallery-flight + .gallery-flight::before {
-  mask-image: linear-gradient(transparent, #000 11%);
+  mask-image: linear-gradient(transparent, #000 min(5cqw, 38px));
 }
-.gallery-flight:nth-child(even)::before { transform: scaleX(-1); }
+.gallery-flight--continuation {
+  --stair-art: url("art/lantern-stair-continuation.webp");
+  aspect-ratio: 2 / 2.79;
+}
+.gallery-flight--landing {
+  --stair-art: url("art/lantern-stair-landing.webp");
+}
+.gallery-flight--empty { aspect-ratio: 2 / 1.45; }
 
 .gallery-flight > :nth-child(1) { --alcove-x: 72%; --ledge: 25%; }
 .gallery-flight > :nth-child(2) { --alcove-x: 69%; --ledge: 51%; }
 .gallery-flight > :nth-child(3) { --alcove-x: 22%; --ledge: 92%; }
+.gallery-flight--continuation > :nth-child(1) { --alcove-x: 23%; --ledge: 26%; }
+.gallery-flight--continuation > :nth-child(2) { --alcove-x: 72%; --ledge: 55%; }
+.gallery-flight--continuation > :nth-child(3) { --alcove-x: 23%; --ledge: 92%; }
+.gallery-flight--landing > :nth-child(1) { --alcove-x: 22%; --ledge: 27%; }
+.gallery-flight--landing > :nth-child(2) { --alcove-x: 23%; --ledge: 47%; }
+.gallery-flight--landing > :nth-child(3) { --alcove-x: 23%; --ledge: 67%; }
 .gallery-flight > .clue {
   position: absolute;
   z-index: 1;
@@ -308,7 +325,7 @@ dialog.clue-zoom {
   translate: -50% -100%;
   margin: 0;
 }
-.gallery-flight:nth-child(even) > .clue { left: calc(100% - var(--alcove-x)); }
+.gallery-flight--landing > .clue { width: 30%; }
 .gallery-flight .evidence-card.clue {
   position: absolute;
   border: 0;
@@ -387,10 +404,14 @@ dialog.alcove-note {
 }
 
 .gallery-landing {
-  min-height: 108px;
-  padding: 26px 8px 32px;
-  background: linear-gradient(#161a17, #27251b 55%, #181c16);
+  position: absolute;
+  z-index: 2;
+  inset: auto 0 clamp(32px, 14vw, 110px);
+  bottom: clamp(32px, 14cqw, 110px);
+  padding: 0 8px;
+  pointer-events: none;
 }
+.gallery-landing .case-action { pointer-events: auto; }
 .gallery-landing .case-action {
   border: 3px double #8e5c31;
   background: #f7db9e;
