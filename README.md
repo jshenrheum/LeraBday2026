@@ -37,7 +37,7 @@ set its `database_id` on the binding before deploying.
 
 Set the production Worker secret `ADMIN_KEY` to a private value for organizer
 access. In `/admin`, check that signing is open and share `/sign` with the group.
-On the big day, release the card and send Lera the main link.
+The main card is scheduled through the `releaseAt` setting in the D1 settings table, stored as an ISO UTC timestamp. After the scheduled moment, the next request atomically releases the card and consumes the schedule. A manual reseal afterward remains in effect. Send Lera the main link; it does not require a passcode.
 
 ## Run locally
 

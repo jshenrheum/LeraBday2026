@@ -674,4 +674,14 @@
   window.addEventListener("hashchange", render);
   render();
   loadInfo().then(render);
+
+  // Refresh a sealed cover so a visitor already on the page can see it open.
+  let checkingRelease = false;
+  function checkRelease() {
+    if (checkingRelease || document.visibilityState !== "visible" || S.preview || S.organizerPreview || S.opened || S.info?.released || location.hash) return;
+    checkingRelease = true;
+    loadInfo().then(render).finally(() => { checkingRelease = false; });
+  }
+  window.setInterval(checkRelease, 15000);
+  document.addEventListener("visibilitychange", checkRelease);
 })();
