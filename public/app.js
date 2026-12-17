@@ -81,10 +81,15 @@
   /* ---------- Clue cards ---------- */
 
   const evidence = [
-    { art: "paw", place: "A trail of paw prints" },
-    { art: "key", place: "A brass key" },
-    { art: "moon", place: "A moonlit window" },
-    { art: "letter", place: "An unmarked envelope" },
+    { art: "photo", place: "The old photograph" },
+    { art: "locket", place: "The silver locket" },
+    { art: "postcard", place: "The postcard" },
+    { art: "watch", place: "The pocket watch" },
+    { art: "violet", place: "The pressed violet" },
+    { art: "ticket", place: "The theater ticket" },
+    { art: "letter", place: "The sealed letter" },
+    { art: "moon", place: "The moon sketch" },
+    { art: "music-box", place: "The music box" },
   ];
   const signatures = new Set();
 
@@ -136,16 +141,15 @@
     const index = typeof number === "number" ? (number - 1) % evidence.length : 0;
     const { art, place } = evidence[index];
     const label = "Clue " + String(number).padStart(2, "0");
-    const card = el("article", "clue evidence-card");
+    const card = el("article", "clue evidence-card keepsake-" + art);
     const front = button("clue-front");
     front.hidden = flipped;
     front.setAttribute("aria-label", "Flip " + label.toLowerCase() + " — " + place);
-    const stamp = el("span", "evidence-stamp stamp-" + art);
-    stamp.setAttribute("aria-hidden", "true");
-    stamp.append(el("i", "stamp-mark"));
+    const keepsake = el("span", "keepsake-art");
+    keepsake.setAttribute("aria-hidden", "true");
     const title = el("span", "evidence-title", place);
     const hint = el("span", "flip-hint", "Flip clue ↻");
-    front.append(el("span", "clue-meta", label), stamp, title, hint);
+    front.append(el("span", "clue-meta", label), keepsake, title, hint);
 
     const back = el("div", "clue-reverse");
     back.hidden = !flipped;
@@ -275,8 +279,8 @@
     const count = memories.length + sealed;
     $("wall-count").hidden = !count;
     $("wall-count").textContent = count + (count === 1 ? " memory clue" : " memory clues");
-    $("clue-title").textContent = count ? "The witness notes" : "The last door";
-    $("wall-intro").textContent = count ? "Flip a memory clue, then use Chester’s magnifying glass to see who left it."
+    $("clue-title").textContent = count ? "The portrait gallery" : "The last door";
+    $("wall-intro").textContent = count ? "Follow the staircase down. Open a keepsake, then use Chester’s magnifying glass to see who left it."
       : "You hear familiar voices behind the door. Someone whispers, “She’s here!”";
     $("solve").textContent = count ? "Solve the mystery" : "Open the door";
     updateVerdict();
