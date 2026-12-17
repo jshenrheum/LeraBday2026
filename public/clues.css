@@ -288,6 +288,8 @@ dialog.clue-zoom {
 .gallery-heading-meta .wall-count::after { content: none; }
 
 .gallery-descent {
+  /* The artwork shares 76 of 768 source pixels at each join, stretched 20%. */
+  --flight-overlap: 11.875cqw;
   position: relative;
   container-type: inline-size;
   width: min(100%, 760px);
@@ -302,7 +304,7 @@ dialog.clue-zoom {
   padding: 0;
 }
 .gallery-flight {
-  --stair-art: url("art/lantern-stair.webp");
+  --stair-art: url("art/lantern-stair.webp?v=connected-turn");
   position: relative;
   aspect-ratio: 2 / 3.6;
 }
@@ -313,17 +315,16 @@ dialog.clue-zoom {
   pointer-events: none;
   background: #1b211d var(--stair-art) center bottom / 100% 100% no-repeat;
 }
-/* The next handrail and treads are drawn in the same position at each join. */
-.gallery-flight + .gallery-flight { margin-top: -6%; }
+/* Blend the shared section while the rail and treads are still aligned. */
+.gallery-flight + .gallery-flight { margin-top: calc(-1 * var(--flight-overlap)); }
 .gallery-flight + .gallery-flight::before {
-  mask-image: linear-gradient(transparent, #000 min(6cqw, 46px));
+  mask-image: linear-gradient(transparent, #000 var(--flight-overlap));
 }
 .gallery-flight--continuation {
-  --stair-art: url("art/lantern-stair-continuation.webp");
-  aspect-ratio: 2 / 3.348;
+  --stair-art: url("art/lantern-stair-continuation.webp?v=connected-turn");
 }
 .gallery-flight--landing {
-  --stair-art: url("art/lantern-stair-landing.webp");
+  --stair-art: url("art/lantern-stair-landing.webp?v=connected-turn");
 }
 .gallery-flight--empty { aspect-ratio: 2 / 1.45; }
 .gallery-flight--empty::before { background-size: 100% auto; }
@@ -331,8 +332,8 @@ dialog.clue-zoom {
 .gallery-flight > :nth-child(1) { --alcove-x: 72%; --ledge: 25%; }
 .gallery-flight > :nth-child(2) { --alcove-x: 69%; --ledge: 51%; }
 .gallery-flight > :nth-child(3) { --alcove-x: 22%; --ledge: 92%; }
-.gallery-flight--continuation > :nth-child(1) { --alcove-x: 23%; --ledge: 26%; }
-.gallery-flight--continuation > :nth-child(2) { --alcove-x: 72%; --ledge: 55%; }
+.gallery-flight--continuation > :nth-child(1) { --alcove-x: 23%; --ledge: 28%; }
+.gallery-flight--continuation > :nth-child(2) { --alcove-x: 72%; --ledge: 56%; }
 .gallery-flight--continuation > :nth-child(3) { --alcove-x: 23%; --ledge: 92%; }
 .gallery-flight--landing > :nth-child(1) { --alcove-x: 22%; --ledge: 27%; }
 .gallery-flight--landing > :nth-child(2) { --alcove-x: 23%; --ledge: 47%; }
